@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WLCL57JC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Terms and Conditions | Golden Grace Cleaning And Gardening Solutions</title>
@@ -14,11 +22,12 @@
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1B4332">
 <link rel="icon" href="Photo/Logo.jpeg">
+  <link rel="apple-touch-icon" href="Photo/Logo.jpeg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=10">
 <style>
 
   .legal-page-hero {
@@ -29,7 +38,7 @@
     text-align: center;
   }
   .legal-page-hero h1 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Plus Jakarta Sans', Georgia, serif;
     font-size: clamp(2rem, 4vw, 2.85rem);
     font-weight: 700;
     color: #ffffff;
@@ -58,7 +67,7 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     border: 1px solid rgba(27, 67, 50, 0.08);
     color: #374151;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
   .legal-doc-card .legal-intro {
     font-size: 1.02rem;
@@ -69,7 +78,7 @@
     border-bottom: 1px solid rgba(27, 67, 50, 0.12);
   }
   .legal-doc-card h2 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Plus Jakarta Sans', Georgia, serif;
     font-size: 1.35rem;
     font-weight: 700;
     color: #132a1e;
@@ -80,7 +89,7 @@
     line-height: 1.3;
   }
   .legal-doc-card h3 {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 1.05rem;
     font-weight: 700;
     color: #243e30;
@@ -146,19 +155,144 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- ============================== HEADER ============================== -->
-<header class="site-header" id="siteHeader">
+  <!-- Top Announcement Bar (Shree Cleaning reference layout) -->
+  <div class="gg-topbar">
+    <div class="gg-container gg-topbar__inner">
+      <div class="gg-topbar__links">
+        <a href="tel:+61485903551" class="gg-topbar__phone">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Call us for a free quote <strong>+61 485 903 551</strong></span>
+        </a>
+        <a href="mailto:info@goldengrace.com.au" class="gg-topbar__email">info@goldengrace.com.au</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
   <div class="container nav-inner">
     <a href="index.html" class="brand" aria-label="Golden Grace Services home">
       <img class="brand-mark" src="Photo/Logo.jpeg" alt="Golden Grace Cleaning and Gardening Services Perth logo" width="520" height="520">
-      <span>Golden Grace<span class="brand-sub">Cleaning and Gardening Services</span></span>
+      <span>Golden Grace<span class="brand-sub">Cleaning and Gardening Solutions</span></span>
     </a>
 
     <nav class="nav-links">
       <a href="index.html" class="nav-item">Home</a>
-      <a href="cleaning.html" class="nav-item">Cleaning</a>
-      <a href="gardening.html" class="nav-item">Gardening</a>
+        <div class="nav-dropdown" id="servicesDropdown">
+          <div class="nav-dropdown-trigger-wrap">
+            <a href="services/index.html" class="nav-item nav-dropdown-trigger" id="servicesToggle" role="button" aria-haspopup="true" aria-expanded="false">Services</a>
+            <button type="button" class="mobile-dropdown-toggle" id="mobileServicesToggle" aria-label="Toggle Services menu" aria-expanded="false">
+              <svg class="mobile-toggle-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="nav-dropdown-menu" id="servicesMenu" role="menu" aria-labelledby="servicesToggle">
+            <!-- 1. Commercial Cleaning -->
+            <div class="dropdown-item" role="none">
+              <a href="services/cleaning/commercial-cleaning.html" class="dropdown-link" role="menuitem">
+                <svg class="dropdown-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F3323" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+                  <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
+                  <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path>
+                  <path d="M10 6h4"></path>
+                  <path d="M10 10h4"></path>
+                  <path d="M10 14h4"></path>
+                  <path d="M10 18h4"></path>
+                </svg>
+                <span>Commercial Cleaning</span>
+              </a>
+            </div>
 
-      <div class="nav-actions">
+            <!-- 2. Residential Cleaning -->
+            <div class="dropdown-item has-accordion" role="none">
+              <div class="dropdown-item-header">
+                <a href="services/cleaning/residential-cleaning.html" class="dropdown-link" role="menuitem">
+                  <svg class="dropdown-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F3323" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                  <span>Residential Cleaning</span>
+                </a>
+                <button type="button" class="dropdown-accordion-toggle" aria-expanded="true" aria-label="Toggle Residential Cleaning sub-menu">
+                  <svg class="accordion-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <div class="dropdown-accordion-body">
+                <ul class="dropdown-sublist" role="menu">
+                  <li role="none"><a href="services/cleaning/end-of-lease-vacate-cleaning.html" class="dropdown-sublink" role="menuitem"><svg class="dropdown-subicon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span>End of Lease / Vacate Cleaning</span></a></li>
+                  <li role="none"><a href="services/cleaning/deep-cleaning.html" class="dropdown-sublink" role="menuitem"><svg class="dropdown-subicon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path></svg><span>Deep Cleaning</span></a></li>
+                  <li role="none"><a href="services/cleaning/regular-cleaning.html" class="dropdown-sublink" role="menuitem"><svg class="dropdown-subicon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><span>Regular Cleaning</span></a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 3. Periodical Cleaning -->
+            <div class="dropdown-item has-accordion" role="none">
+              <div class="dropdown-item-header">
+                <a href="services/cleaning/periodical-cleaning.html" class="dropdown-link" role="menuitem">
+                  <svg class="dropdown-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F3323" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <span>Periodical Cleaning</span>
+                </a>
+                <button type="button" class="dropdown-accordion-toggle" aria-expanded="true" aria-label="Toggle Periodical Cleaning sub-menu">
+                  <svg class="accordion-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <div class="dropdown-accordion-body">
+                <ul class="dropdown-sublist" role="menu">
+                  <li role="none"><a href="services/cleaning/window-cleaning.html" class="dropdown-sublink" role="menuitem"><svg class="dropdown-subicon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="12" x2="21" y2="12"></line><line x1="12" y1="3" x2="12" y2="21"></line></svg><span>Window Cleaning</span></a></li>
+                  <li role="none"><a href="services/cleaning/pressure-cleaning.html" class="dropdown-sublink" role="menuitem"><svg class="dropdown-subicon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 21.5c1.2 0 2.2-.8 2.5-2"></path><path d="M6 11.5L4 19.5a0.8 0.8 0 0 0 .8.8h1.9a0.8 0.8 0 0 0 .8-.8L9 11.5"></path><path d="M9 11.5h1a1 1 0 0 1 1 1v1.8a1.2 1.2 0 0 1-1.2 1.2H8.3"></path><line x1="9.3" y1="12.2" x2="9.8" y2="13.8"></line><rect x="4.5" y="8.5" width="5.5" height="3" rx="0.5"></rect><line x1="10" y1="10" x2="16.5" y2="10"></line><path d="M16.5 9v2l1.2-.5v-1z"></path><line x1="18.5" y1="10" x2="23" y2="10"></line><line x1="18.5" y1="8.5" x2="22.5" y2="6.2"></line><line x1="18.5" y1="11.5" x2="22.5" y2="13.8"></line><line x1="18" y1="7" x2="21.5" y2="3.2"></line><line x1="18" y1="13" x2="21.5" y2="16.8"></line></svg><span>Pressure Cleaning</span></a></li>
+                  <li role="none"><a href="services/cleaning/carpet-cleaning.html" class="dropdown-sublink" role="menuitem"><svg class="dropdown-subicon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="7" y1="15" x2="17" y2="15"></line></svg><span>Carpet Cleaning</span></a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 4. Gardening -->
+            <div class="dropdown-item has-accordion" role="none">
+              <div class="dropdown-item-header">
+                <a href="services/gardening/gardening-services.html" class="dropdown-link" role="menuitem">
+                  <svg class="dropdown-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F3323" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                  </svg>
+                  <span>Gardening</span>
+                </a>
+                <button type="button" class="dropdown-accordion-toggle" aria-expanded="true" aria-label="Toggle Gardening sub-menu">
+                  <svg class="accordion-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <div class="dropdown-accordion-body">
+                <ul class="dropdown-sublist" role="menu">
+                  <li role="none"><a href="services/gardening/commercial-gardening.html" class="dropdown-sublink" role="menuitem"><svg class="dropdown-subicon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M18 14c1.5 0 3-1.5 3-3s-1.5-3-3-3"></path></svg><span>Commercial Gardening</span></a></li>
+                  <li role="none"><a href="services/gardening/residential-gardening.html" class="dropdown-sublink" role="menuitem"><svg class="dropdown-subicon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6"></path></svg><span>Residential Gardening</span></a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 5. Custom Cleaning -->
+            <div class="dropdown-item" role="none">
+              <a href="services/cleaning/custom-cleaning.html" class="dropdown-link" role="menuitem">
+                <svg class="dropdown-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F3323" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+                <span>Custom Cleaning</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      <a href="our-project/index.html" class="nav-item">Our Project</a>
+      <a href="service-areas.html" class="nav-item">Our Suburbs</a>
+
+        <div class="nav-actions">
         <!-- Call Now Button -->
         <a href="tel:+61485903551" class="btn-nav-call">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="17" height="17" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -204,7 +338,7 @@
 
         <h2>1. About Golden Grace Cleaning And Gardening Solutions</h2>
         <p>Golden Grace Cleaning And Gardening Solutions is a registered business name operated by Divine Grace Business Group Pty Ltd (ACN 697 311 210).</p>
-        <p>We provide residential cleaning, commercial cleaning, pressure washing, gardening, property maintenance, rubbish removal and decluttering services across Perth and surrounding areas, Western Australia.</p>
+        <p>We provide residential cleaning, commercial cleaning, pressure washing, gardening, property maintenance, rubbish removal and decluttering services across Perth and surrounding areas, including Bunbury, Western Australia.</p>
         <p>Our services include, but are not limited to:</p>
         <ul>
           <li>Residential and domestic cleaning.</li>
@@ -233,7 +367,7 @@
           <strong>Email:</strong> <a href="mailto:info@goldengrace.com.au">info@goldengrace.com.au</a><br>
           <strong>Phone:</strong> <a href="tel:0485903551">0485 903 551</a><br>
           <strong>Location:</strong> Perth, WA, Australia<br>
-          <strong>Service areas:</strong> Perth and surrounding areas, WA.
+          <strong>Service areas:</strong> Perth and surrounding areas, and Bunbury, WA.
         </div>
 
         <h2>2. Website Enquiries, Quotations and Booking Requests</h2>
@@ -454,13 +588,13 @@
     <div class="footer-brand">
       <a href="index.html" class="brand">
         <img class="brand-mark" src="Photo/Logo.jpeg" alt="Golden Grace Services logo" width="512" height="512">
-        <span>Golden Grace<span class="brand-sub">Cleaning and Gardening Services</span></span>
+        <span>Golden Grace<span class="brand-sub">Cleaning and Gardening Solutions</span></span>
       </a>
       <p>Premium cleaning and gardening care for homes and businesses across Perth, WA — fully insured, eco-conscious, and obsessed with the details.</p>
       <div class="social-row">
         <a href="https://www.facebook.com/profile.php?id=61589424024593" aria-label="Golden Grace Services on Facebook" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H7.9V12h2.6V9.8c0-2.6 1.5-4 3.8-4 1.1 0 2.3.2 2.3.2v2.5h-1.3c-1.3 0-1.7.8-1.7 1.6V12h2.9l-.5 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></a>
         <a href="https://www.instagram.com/cleaninggoldengrace/" aria-label="Golden Grace Services on Instagram" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2 0 2.1.2 2.6.4.6.3 1 .6 1.5 1.1.4.4.7.9 1 1.5.2.5.4 1.4.4 2.6.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 2.1-.4 2.6a4.2 4.2 0 0 1-2.6 2.6c-.5.2-1.4.4-2.6.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-2.1-.2-2.6-.4a4.2 4.2 0 0 1-2.6-2.6c-.2-.5-.4-1.4-.4-2.6C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-2.1.4-2.6a4.2 4.2 0 0 1 2.6-2.6C5.8 1.7 6.7 1.5 7.9 1.5 9.2 1.4 9.6 1.4 12 1.4Zm0 1.8c-3.1 0-3.5 0-4.7.1-1 0-1.6.2-1.9.3-.5.2-.8.4-1.2.8-.4.4-.6.7-.8 1.2-.1.3-.3.9-.3 1.9-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c0 1 .2 1.6.3 1.9.2.5.4.8.8 1.2.4.4.7.6 1.2.8.3.1.9.3 1.9.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1 0 1.6-.2 1.9-.3.5-.2.8-.4 1.2-.8.4-.4.6-.7.8-1.2.1-.3.3-.9.3-1.9.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c0-1-.2-1.6-.3-1.9a3.1 3.1 0 0 0-.8-1.2 3.1 3.1 0 0 0-1.2-.8c-.3-.1-.9-.3-1.9-.3-1.2-.1-1.6-.1-4.7-.1Zm0 3.4a5.6 5.6 0 1 1 0 11.2 5.6 5.6 0 0 1 0-11.2Zm0 1.8a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm5.8-2a1.3 1.3 0 1 1-2.6 0 1.3 1.3 0 0 1 2.6 0Z"/></svg></a>
-        <a href="https://www.google.com/maps/place/Golden+Grace+Cleaning+And+Gardening+Solutions/@-31.8731672,115.6767033,11z/data=!3m1!4b1!4m6!3m5!1s0xaabfb5d52a48813d:0xfe49439147810b74!8m2!3d-31.8732735!4d115.8415143!16s%2Fg%2F11zb3djpk5?entry=ttu" aria-label="Golden Grace Cleaning And Gardening Solutions on Google Maps" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4Z"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1a5.9 5.9 0 0 1-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"/><path d="M6.4 14a6 6 0 0 1 0-4v-2.6H3.1a10 10 0 0 0 0 9.2L6.4 14Z"/><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4l3.3 2.6A5.9 5.9 0 0 1 12 5.9Z"/></svg></a>
+        <a href="https://www.google.com/search?client=mobilesearchapp&sca_esv=9e33dd2ec71b771c&bih=852&biw=414&channel=iss&cs=0&hl=en_GB&rlz=1MDAPLA_en-GBAU1214AU1214&v=447.9.1016606130&sxsrf=AKL5yDgQBwPCwHYv3bzw6tEE06nba-_DKQ:1795093897120&kgmid=/g/11zb3djpk5&q=Golden+Grace+Cleaning+And+Gardening+Solutions&shem=dlvs1,epsd1,ltae,rimspwouoe&shndl=30&source=sh/x/loc/uni/m1/5&kgs=638b918f8d0fb12d&utm_source=dlvs1,epsd1,ltae,rimspwouoe,sh/x/loc/uni/m1/5" aria-label="Golden Grace Cleaning And Gardening Solutions on Google Profile" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4Z"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1a5.9 5.9 0 0 1-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"/><path d="M6.4 14a6 6 0 0 1 0-4v-2.6H3.1a10 10 0 0 0 0 9.2L6.4 14Z"/><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4l3.3 2.6A5.9 5.9 0 0 1 12 5.9Z"/></svg></a>
       </div>
     </div>
     <nav class="footer-col" aria-label="Quick links">
@@ -469,23 +603,26 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="cleaning.html">Cleaning</a></li>
         <li><a href="gardening.html">Gardening</a></li>
-        <li><a href="booking.html">Get a Free Quote</a></li>
+        <li><a href="pricing-booking/index.html">Get a Free Quote</a></li>
       </ul>
     </nav>
     <nav class="footer-col" aria-label="Our services">
       <h4>Services</h4>
       <ul>
-        <li><a href="cleaning.html#end-of-lease-cleaning">End-of-Lease Cleaning</a></li>
-        <li><a href="cleaning.html#pressure-washing">Pressure Washing</a></li>
-        <li><a href="gardening.html#lawn-mowing">Lawn Mowing</a></li>
-        <li><a href="gardening.html#garden-maintenance">Garden Maintenance</a></li>
+        <li><a href="services/cleaning/commercial-cleaning.html">Commercial Cleaning</a></li>
+        <li><a href="services/cleaning/residential-cleaning.html">Residential Cleaning</a></li>
+        <li><a href="services/cleaning/end-of-lease-vacate-cleaning.html">End of Lease / Vacate Cleaning</a></li>
+        <li><a href="services/cleaning/periodical-cleaning.html">Periodical Cleaning</a></li>
+        <li><a href="services/cleaning/pressure-cleaning.html">Pressure Cleaning</a></li>
+        <li><a href="services/gardening/gardening-services.html">Gardening Services</a></li>
       </ul>
     </nav>
     <nav class="footer-col" aria-label="Company links">
       <h4>Company</h4>
       <ul>
-        <li><a href="about.html">About</a></li>
-        <li><a href="service-areas.html">Service Areas</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="our-project/index.html">Our Project</a></li>
+        <li><a href="service-areas.html">Our Suburbs</a></li>
         <li><a href="faqs.html">FAQs</a></li>
       </ul>
     </nav>
@@ -507,6 +644,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=4"></script>
+<script src="js/main.js?v=10"></script>
 </body>
 </html>

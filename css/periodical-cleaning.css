@@ -1,0 +1,814 @@
+/* ==========================================================================
+   Golden Grace Periodical Cleaning — periodical-cleaning.css
+   Dedicated styles for periodical-cleaning.html
+   Colors: #0F3323 (Forest Deep), #092116 (Dark Forest), #FAF7F0 (Warm Cream),
+           #D4AF37 (Metallic Gold), #B2C7B4 (Sage)
+   ========================================================================== */
+
+/* ---------------- 0. Flush Topbar & Header ---------------- */
+.gg-topbar {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.site-header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  background: #0F3323;
+  margin-bottom: 0 !important;
+  border: none !important;
+  box-shadow: none;
+  z-index: 1000;
+  transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+  padding-block: 0.9rem;
+}
+
+.gg-topbar ~ .site-header,
+.gg-topbar + .site-header {
+  top: 42px !important;
+}
+
+@media (max-width: 991px) {
+  .gg-topbar ~ .site-header,
+  .gg-topbar + .site-header {
+    top: 36px !important;
+  }
+  .site-header {
+    padding-block: 0.7rem;
+  }
+  .hamburger {
+    position: relative !important;
+    z-index: 1100 !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Non-scrolled header initial colors on service pages */
+.site-header:not(.is-scrolled):not(.scrolled) .nav-item {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.site-header:not(.is-scrolled):not(.scrolled) .nav-item:hover,
+.site-header:not(.is-scrolled):not(.scrolled) .nav-item.active,
+.site-header:not(.is-scrolled):not(.scrolled) .nav-item.is-active {
+  color: #FFFFFF !important;
+}
+
+.site-header .brand span {
+  color: #D4AF37 !important;
+}
+
+.site-header .brand-sub {
+  color: #C5A44E !important;
+}
+
+.site-header:not(.is-scrolled):not(.scrolled) .btn-nav-call {
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Frosted sage-green scrolled header appearance */
+body.has-scrolled .site-header,
+.site-header.is-scrolled,
+.site-header.scrolled {
+  top: 0 !important;
+  background: rgba(178, 199, 180, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  box-shadow: 0 4px 20px rgba(9, 33, 22, 0.12) !important;
+  padding-block: 0.75rem !important;
+}
+
+@media (min-width: 992px) {
+  body.has-scrolled .site-header .nav-item,
+  .site-header.is-scrolled .nav-item,
+  .site-header.scrolled .nav-item,
+  body.has-scrolled .site-header .nav-dropdown-trigger,
+  .site-header.is-scrolled .nav-dropdown-trigger,
+  .site-header.scrolled .nav-dropdown-trigger {
+    color: #0F3323 !important;
+    font-weight: 600 !important;
+  }
+
+  body.has-scrolled .site-header .nav-item:hover,
+  .site-header.is-scrolled .nav-item:hover,
+  .site-header.scrolled .nav-item:hover,
+  body.has-scrolled .site-header .nav-dropdown-trigger:hover,
+  .site-header.is-scrolled .nav-dropdown-trigger:hover,
+  .site-header.scrolled .nav-dropdown-trigger:hover {
+    color: #1B4332 !important;
+  }
+}
+
+body.has-scrolled .site-header .btn-nav-call,
+.site-header.is-scrolled .btn-nav-call,
+.site-header.scrolled .btn-nav-call {
+  color: #0F3323 !important;
+  border-color: rgba(15, 51, 35, 0.35) !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+
+body.has-scrolled .site-header .btn-nav-call svg,
+.site-header.is-scrolled .btn-nav-call svg,
+.site-header.scrolled .btn-nav-call svg {
+  color: #0F3323 !important;
+}
+
+body.has-scrolled .site-header .hamburger,
+.site-header.is-scrolled .hamburger,
+.site-header.scrolled .hamburger {
+  color: #0F3323 !important;
+  border-color: rgba(15, 51, 35, 0.35) !important;
+}
+
+body.has-scrolled .site-header .hamburger span,
+.site-header.is-scrolled .hamburger span,
+.site-header.scrolled .hamburger span {
+  background-color: #0F3323 !important;
+}
+
+/* ---------------- 1. Hero Section ---------------- */
+.peri-hero {
+  position: relative;
+  background: #0F3323;
+  background: radial-gradient(circle at 50% 25%, #184c36 0%, #0F3323 70%, #092116 100%);
+  padding: 186px 0 72px;
+  text-align: center;
+  color: #FFFFFF;
+  overflow: hidden;
+}
+
+.peri-hero::before {
+  display: none;
+}
+
+.peri-hero .container {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.peri-hero .breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 1.25rem;
+}
+
+.peri-hero .breadcrumb a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.peri-hero .breadcrumb a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.peri-hero .breadcrumb-sep {
+  opacity: 0.6;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+.peri-hero .breadcrumb-current {
+  color: #D4AF37;
+  font-weight: 600;
+}
+
+.peri-hero h1 {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', Georgia, serif);
+  font-size: clamp(2.1rem, 4vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.22;
+  color: #FFFFFF;
+  max-width: 940px;
+  margin: 0 auto 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.peri-hero .peri-hero-sub {
+  font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 800px;
+  margin: 0 auto;
+  font-weight: 400;
+}
+
+/* ---------------- 2. Introductory Overview Band (White) ---------------- */
+.peri-intro {
+  padding: clamp(4.5rem, 6.5vw, 5.75rem) 0;
+  background-color: #FFFFFF;
+}
+
+.peri-intro .container {
+  max-width: 800px;
+  width: 100%;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.peri-intro p {
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: #334155;
+  margin: 0 0 1.25rem;
+}
+
+.peri-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.peri-intro a {
+  color: #0F3323;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #D4AF37;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.peri-intro a:hover {
+  color: #B8860B;
+  text-decoration-color: #0F3323;
+}
+
+/* ---------------- 3. Which Specialty Service 3-Card Band (Warm Cream) ---------------- */
+.peri-services {
+  padding: clamp(4.5rem, 7vw, 6.5rem) 0;
+  background-color: #FAF7F0;
+  border-top: 1px solid rgba(15, 51, 35, 0.07);
+  border-bottom: 1px solid rgba(15, 51, 35, 0.07);
+}
+
+.peri-services .container {
+  max-width: 1240px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.peri-section-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.peri-section-eyebrow {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #D4AF37;
+  margin-bottom: 0.75rem;
+}
+
+.peri-services h2,
+.peri-split-band h2,
+.peri-why-us h2,
+.peri-suburbs h2,
+.peri-faqs h2 {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', Georgia, serif);
+  font-size: clamp(2rem, 3.5vw, 2.65rem);
+  font-weight: 700;
+  color: #0F3323;
+  line-height: 1.25;
+  margin: 0 0 0.85rem;
+}
+
+.peri-section-lead {
+  font-size: 1.05rem;
+  color: #475569;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.peri-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 920px) {
+  .peri-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+.peri-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 51, 35, 0.09);
+  box-shadow: 0 12px 32px rgba(9, 33, 22, 0.06);
+  padding: 32px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.peri-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(9, 33, 22, 0.12);
+}
+
+.peri-card-icon-badge {
+  width: 48px;
+  height: 48px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1.5px solid #D4AF37;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  stroke: #D4AF37;
+  color: #D4AF37;
+  margin-bottom: 22px;
+  flex-shrink: 0;
+}
+
+.peri-card-icon-badge svg {
+  width: 24px;
+  height: 24px;
+  stroke: #D4AF37;
+}
+
+.peri-card h3 {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', Georgia, serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0F3323;
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+
+.peri-card p {
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: #475569;
+  margin: 0 0 24px;
+  flex-grow: 1;
+}
+
+.peri-card-divider {
+  border-top: 1px solid rgba(15, 51, 35, 0.1);
+  padding-top: 16px;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.peri-card-link {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0F3323;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.peri-card-link:hover {
+  color: #B8860B;
+}
+
+.peri-card-link span.arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.peri-card-link:hover span.arrow {
+  transform: translateX(4px);
+}
+
+.peri-quote-link {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #B8860B;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.peri-quote-link:hover {
+  color: #0F3323;
+}
+
+.peri-quote-link span.arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.peri-quote-link:hover span.arrow {
+  transform: translateX(3px);
+}
+
+/* ---------------- 4. Homes & Workplaces Split-Text Band (White) ---------------- */
+.peri-split-band {
+  padding: clamp(4.5rem, 7vw, 6.25rem) 0;
+  background-color: #FFFFFF;
+}
+
+.peri-split-band .container {
+  max-width: 840px;
+  width: 100%;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.peri-split-band h2 {
+  margin-bottom: 2rem;
+}
+
+.peri-sub-block {
+  margin-bottom: 2rem;
+}
+
+.peri-sub-block:last-child {
+  margin-bottom: 0;
+}
+
+.peri-sub-block h3 {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0F3323;
+  margin: 0 0 8px;
+}
+
+.peri-sub-block p {
+  font-size: 1.05rem;
+  line-height: 1.78;
+  color: #475569;
+  margin: 0;
+}
+
+.peri-split-band a {
+  color: #0F3323;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #D4AF37;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.peri-split-band a:hover {
+  color: #B8860B;
+  text-decoration-color: #0F3323;
+}
+
+/* ---------------- 5. Why Choose Us 4-Card Band (Warm Cream) ---------------- */
+.peri-why-us {
+  padding: clamp(4.5rem, 7vw, 6.5rem) 0;
+  background-color: #FAF7F0;
+  border-top: 1px solid rgba(15, 51, 35, 0.07);
+  border-bottom: 1px solid rgba(15, 51, 35, 0.07);
+}
+
+.peri-why-us .container {
+  max-width: 1240px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.peri-why-us .peri-section-header {
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.peri-why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+@media (max-width: 1040px) {
+  .peri-why-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .peri-why-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+.peri-why-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 51, 35, 0.09);
+  box-shadow: 0 10px 28px rgba(9, 33, 22, 0.05);
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.peri-why-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(9, 33, 22, 0.11);
+}
+
+.peri-why-card h3 {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', Georgia, serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0F3323;
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+
+.peri-why-card p {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #475569;
+  margin: 0;
+}
+
+/* ---------------- 6. Local Suburbs Band (White) ---------------- */
+.peri-suburbs {
+  padding: clamp(4rem, 6.5vw, 5.75rem) 0;
+  background-color: #FFFFFF;
+}
+
+.peri-suburbs .container {
+  max-width: 840px;
+  width: 100%;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.peri-suburbs p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #475569;
+  margin: 0 0 1.75rem;
+}
+
+.peri-suburbs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #D4AF37;
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: normal;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.peri-suburbs-link span.arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+  color: inherit;
+}
+
+.peri-suburbs-link:hover {
+  color: #B58B1D;
+  text-decoration: none;
+}
+
+.peri-suburbs-link:hover span.arrow {
+  transform: translateX(4px);
+}
+
+/* ---------------- 7. FAQs Accordion Band (Warm Cream) ---------------- */
+.peri-faqs {
+  padding: clamp(4.5rem, 7vw, 6.5rem) 0;
+  background-color: #FAF7F0;
+  border-top: 1px solid rgba(15, 51, 35, 0.07);
+}
+
+.peri-faqs .container {
+  max-width: 880px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.peri-faqs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+
+.peri-faq-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 51, 35, 0.09);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(9, 33, 22, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.peri-faq-item[open] {
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 8px 24px rgba(9, 33, 22, 0.08);
+}
+
+.peri-faq-summary {
+  padding: 18px 24px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #0F3323;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  user-select: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.peri-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.peri-faq-summary:hover {
+  color: #B8860B;
+  background-color: rgba(212, 175, 55, 0.04);
+}
+
+.peri-faq-chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: #D4AF37;
+  transition: transform 0.25s ease;
+}
+
+.peri-faq-item[open] .peri-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.peri-faq-content {
+  padding: 0 24px 22px;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.peri-faq-content p {
+  margin: 0;
+}
+
+.peri-faqs-footer-note {
+  text-align: center;
+  font-size: 1.02rem;
+  color: #475569;
+  margin: 0;
+}
+
+.peri-faqs-footer-note a {
+  color: #0F3323;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #D4AF37;
+  transition: color 0.2s ease;
+}
+
+.peri-faqs-footer-note a:hover {
+  color: #B8860B;
+}
+
+/* ---------------- 8. Bottom CTA Banner (Forest Deep) ---------------- */
+.peri-cta-banner {
+  background-color: #0F3323;
+  padding: 56px 0;
+  color: #FFFFFF;
+  position: relative;
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.peri-cta-banner .container {
+  max-width: 1240px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.peri-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+@media (max-width: 860px) {
+  .peri-cta-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 26px;
+  }
+}
+
+.peri-cta-text {
+  max-width: 720px;
+}
+
+.peri-cta-eyebrow {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #D4AF37;
+  margin-bottom: 0.75rem;
+}
+
+.peri-cta-banner h2 {
+  font-family: var(--font-heading, 'Plus Jakarta Sans', Georgia, serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  line-height: 1.25;
+  color: #FFFFFF;
+  margin: 0 0 0.75rem;
+}
+
+.peri-cta-banner p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+}
+
+.peri-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.btn-peri-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #D4AF37, #F3E5AB);
+  color: #092116;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 14px 30px;
+  border-radius: 9999px;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-peri-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.45);
+  filter: brightness(1.05);
+}
+
+@media (max-width: 768px) {
+  .peri-hero {
+    padding: 40px 16px 56px;
+  }
+}
+
+@media (max-width: 767px) {
+  .services-hero,
+  .comm-hero,
+  .res-hero,
+  .eol-hero,
+  .dc-hero,
+  .rc-hero,
+  .peri-hero,
+  .wc-hero,
+  .pc-hero,
+  .cc-hero,
+  .gdn-hero {
+    padding-top: 156px !important;
+    padding-bottom: 56px !important;
+  }
+}

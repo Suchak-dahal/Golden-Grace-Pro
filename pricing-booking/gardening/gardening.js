@@ -1,20 +1,16 @@
 document.addEventListener("DOMContentLoaded", () => {
   const lgData = {
-    yardSize: "Small (Up to 100 sqm)",
-    sizeBaseRate: 75,
-    condition: "Standard / Maintained",
-    conditionSurcharge: 0,
-    frequency: "Fortnightly",
-    basePrice: 75,
-    selectedExtras: [],
-    totalPrice: 75,
+    gardeningType: "",
+    services: [],
+    otherService: "",
+    frequency: "Fortnightly Care",
+    isQuoteOnly: true,
     schedule: {}
   };
 
   const views = {
     yard: document.getElementById("view-lg-yard"),
     frequency: document.getElementById("view-lg-frequency"),
-    inclusions: document.getElementById("view-lg-inclusions"),
     schedule: document.getElementById("view-lg-schedule"),
     review: document.getElementById("view-lg-review")
   };
@@ -22,22 +18,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const steps = [
     document.getElementById("lgStep1"),
     document.getElementById("lgStep2"),
-    document.getElementById("lgStep3"),
-    document.getElementById("lgStep4"),
-    document.getElementById("lgStep5")
-  ];
+    document.getElementById("lgStep3") || document.getElementById("lgStep4"),
+    document.getElementById("lgStep4") || document.getElementById("lgStep5")
+  ].filter(Boolean);
+
   const lines = [
     document.getElementById("lgLine1"),
     document.getElementById("lgLine2"),
-    document.getElementById("lgLine3"),
-    document.getElementById("lgLine4")
-  ];
+    document.getElementById("lgLine3") || document.getElementById("lgLine4")
+  ].filter(Boolean);
 
   let currentStep = 1;
 
   function setStep(stepNum) {
     currentStep = stepNum;
-    Object.values(views).forEach(v => v.classList.remove("active"));
+    Object.values(views).forEach(v => {
+      if (v) v.classList.remove("active");
+    });
+
     steps.forEach((s, i) => {
       s.classList.remove("active", "completed");
       const c = s.querySelector(".step-num-circle");
@@ -52,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
         s.removeAttribute("role");
         s.removeAttribute("tabindex");
         s.removeAttribute("aria-label");
-        if (c) c.textContent = (stepNum === 1) ? "✓" : stepNum;
+        if (c) c.textContent = (stepNum === 1) ? "1" : stepNum;
       } else {
         s.removeAttribute("role");
         s.removeAttribute("tabindex");
@@ -66,13 +64,21 @@ document.addEventListener("DOMContentLoaded", () => {
       else l.classList.remove("active");
     });
 
-    if (stepNum === 1) views.yard.classList.add("active");
-    if (stepNum === 2) views.frequency.classList.add("active");
-    if (stepNum === 3) views.inclusions.classList.add("active");
-    if (stepNum === 4) views.schedule.classList.add("active");
-    if (stepNum === 5) views.review.classList.add("active");
+    if (stepNum === 1 && views.yard) views.yard.classList.add("active");
+    if (stepNum === 2 && views.frequency) views.frequency.classList.add("active");
+    if (stepNum === 3 && views.schedule) views.schedule.classList.add("active");
+    if (stepNum === 4 && views.review) views.review.classList.add("active");
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+        const bookingRoot = document.querySelector(".stepper-bar")?.closest("section[id], .booking-section, main")
+      || (typeof views !== "undefined" && (views.property || Object.values(views)[0])?.closest("section[id], .booking-section, main"))
+      || document.querySelector(".stepper-bar")?.parentElement;
+    if (bookingRoot) {
+      const headerOffset = 95;
+      const y = bookingRoot.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - headerOffset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   // Stepper Back Navigation Click Handlers
@@ -93,141 +99,120 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Calculate pricing based on yard size, condition surcharge, and frequency modifier
-  function getRateForFreq(freq) {
-    let rate = lgData.sizeBaseRate + lgData.conditionSurcharge;
-    if (freq === "Weekly") rate = Math.round(rate * 0.85); // 15% discount for weekly
-    else if (freq === "Fortnightly") rate = rate;           // standard baseline
-    else if (freq === "Monthly") rate = Math.round(rate * 1.25);
-    else if (freq === "One-time") rate = Math.round(rate * 1.65);
-    return rate;
-  }
+  // --- Step 1: Gardening Type & Services Required Handlers ---
+  const blockServices = document.getElementById("blockGardeningServices");
+  const blockOther = document.getElementById("blockGardeningOther");
+  const chkOther = document.getElementById("chkGardeningOther");
+  const inpOther = document.getElementById("gardeningOtherInput");
+  const errType = document.getElementById("errGardeningType");
+  const errServices = document.getElementById("errGardeningServices");
+  const errOther = document.getElementById("errGardeningOther");
 
-  function calcPricing() {
-    lgData.basePrice = getRateForFreq(lgData.frequency);
-    const extrasSum = lgData.selectedExtras.reduce((sum, item) => sum + item.price, 0);
-    lgData.totalPrice = lgData.basePrice + extrasSum;
-
-    // Refresh option cards in Step 2
-    document.getElementById("lgFreqPriceWeekly").textContent = `$${getRateForFreq("Weekly").toFixed(2)} per visit`;
-    document.getElementById("lgFreqPriceFortnightly").textContent = `$${getRateForFreq("Fortnightly").toFixed(2)} per visit`;
-    document.getElementById("lgFreqPriceMonthly").textContent = `$${getRateForFreq("Monthly").toFixed(2)} per visit`;
-    document.getElementById("lgFreqPriceOnetime").textContent = `$${getRateForFreq("One-time").toFixed(2)} per visit`;
-
-    const formattedBase = `$${lgData.basePrice.toFixed(2)}`;
-    const formattedTotal = `$${lgData.totalPrice.toFixed(2)}`;
-
-    // Update Step 2 Sidebar
-    document.getElementById("lgSideSize").textContent = lgData.yardSize.split(" (")[0];
-    document.getElementById("lgSideCondition").textContent = lgData.condition.split(" /")[0];
-    document.getElementById("lgSideFreq").textContent = lgData.frequency;
-    document.getElementById("lgSideBase").textContent = formattedBase;
-    document.getElementById("lgSideTotal").textContent = formattedTotal;
-
-    // Update Step 3 Sidebar & Banner
-    document.getElementById("lgIncSideSize").textContent = lgData.yardSize.split(" (")[0];
-    document.getElementById("lgIncSideCondition").textContent = lgData.condition.split(" /")[0];
-    document.getElementById("lgIncSideFreq").textContent = lgData.frequency;
-    document.getElementById("lgIncSideBase").textContent = formattedBase;
-    document.getElementById("lgIncSideTotal").textContent = formattedTotal;
-    document.getElementById("lgBottomTotalPrice").textContent = formattedTotal;
-
-    // Update Step 4 Sidebar
-    document.getElementById("lgDcSideSize").textContent = lgData.yardSize.split(" (")[0];
-    document.getElementById("lgDcSideCondition").textContent = lgData.condition.split(" /")[0];
-    document.getElementById("lgDcSideFreq").textContent = lgData.frequency;
-    document.getElementById("lgDcSideBase").textContent = formattedBase;
-    document.getElementById("lgDcSideTotal").textContent = formattedTotal;
-
-    // Update Step 5 Sidebar
-    document.getElementById("lgRevSideSize").textContent = lgData.yardSize.split(" (")[0];
-    document.getElementById("lgRevSideCondition").textContent = lgData.condition.split(" /")[0];
-    document.getElementById("lgRevSideFreq").textContent = lgData.frequency;
-    document.getElementById("lgRevSideBase").textContent = formattedBase;
-    document.getElementById("lgRevSideTotal").textContent = formattedTotal;
-
-    // Step 3 Extras Sidebar Box
-    const extraBox = document.getElementById("lgSideExtrasContainer");
-    const extraList = document.getElementById("lgSideExtrasList");
-    if (lgData.selectedExtras.length > 0) {
-      extraBox.style.display = "block";
-      extraList.innerHTML = lgData.selectedExtras.map(e => `
-        <div class="quote-row"><span class="q-label">+ ${e.name}</span><span class="q-value">+$${e.price.toFixed(2)}</span></div>
-      `).join("");
-    } else {
-      extraBox.style.display = "none";
-      extraList.innerHTML = "";
-    }
-  }
-
-  // --- Step 1: Yard Size & Condition Handlers ---
-  document.querySelectorAll("#view-lg-yard [data-size]").forEach(card => {
+  document.querySelectorAll("#view-lg-yard .property-type-card[data-gardening-type]").forEach(card => {
     card.addEventListener("click", () => {
-      document.querySelectorAll("#view-lg-yard [data-size]").forEach(el => el.classList.remove("selected"));
+      document.querySelectorAll("#view-lg-yard .property-type-card[data-gardening-type]").forEach(el => el.classList.remove("selected"));
       card.classList.add("selected");
-      lgData.yardSize = card.getAttribute("data-size");
-      lgData.sizeBaseRate = parseFloat(card.getAttribute("data-base"));
-      calcPricing();
+      lgData.gardeningType = card.getAttribute("data-gardening-type") || "";
+      if (errType) errType.style.display = "none";
+      if (blockServices) blockServices.style.display = "block";
     });
   });
 
-  document.querySelectorAll("#view-lg-yard [data-condition]").forEach(card => {
-    card.addEventListener("click", () => {
-      document.querySelectorAll("#view-lg-yard [data-condition]").forEach(el => el.classList.remove("selected"));
-      card.classList.add("selected");
-      lgData.condition = card.getAttribute("data-condition");
-      lgData.conditionSurcharge = parseFloat(card.getAttribute("data-surcharge"));
-      calcPricing();
+  // Checkbox listeners
+  document.querySelectorAll('input[name="gardeningServices"]').forEach(chk => {
+    chk.addEventListener("change", () => {
+      if (errServices) errServices.style.display = "none";
+      if (chk === chkOther) {
+        if (chkOther.checked) {
+          if (blockOther) blockOther.style.display = "block";
+          if (inpOther) inpOther.focus();
+        } else {
+          if (blockOther) blockOther.style.display = "none";
+          if (errOther) errOther.style.display = "none";
+        }
+      }
     });
   });
 
-  document.getElementById("btnLgToFrequency").addEventListener("click", () => {
-    calcPricing();
-    setStep(2);
-  });
+  if (inpOther) {
+    inpOther.addEventListener("input", () => {
+      if (errOther && inpOther.value.trim()) errOther.style.display = "none";
+    });
+  }
+
+  // Continue to Frequency (Step 1 -> Step 2)
+  const btnToFreq = document.getElementById("btnLgToFrequency");
+  if (btnToFreq) {
+    btnToFreq.addEventListener("click", () => {
+      let valid = true;
+
+      if (!lgData.gardeningType) {
+        if (errType) errType.style.display = "block";
+        valid = false;
+      } else {
+        if (errType) errType.style.display = "none";
+      }
+
+      const checkedBoxes = Array.from(document.querySelectorAll('input[name="gardeningServices"]:checked'));
+      if (checkedBoxes.length === 0) {
+        if (errServices) errServices.style.display = "block";
+        valid = false;
+      } else {
+        if (errServices) errServices.style.display = "none";
+      }
+
+      if (chkOther && chkOther.checked) {
+        const otherVal = inpOther ? inpOther.value.trim() : "";
+        if (!otherVal) {
+          if (errOther) errOther.style.display = "block";
+          valid = false;
+        } else {
+          if (errOther) errOther.style.display = "none";
+        }
+      }
+
+      if (valid) {
+        lgData.services = checkedBoxes.map(cb => cb.value);
+        if (chkOther && chkOther.checked && inpOther) {
+          lgData.otherService = inpOther.value.trim();
+        } else {
+          lgData.otherService = "";
+        }
+        setStep(2);
+      }
+    });
+  }
 
   // --- Step 2: Frequency Handlers ---
-  document.getElementById("btnLgBackToYard").addEventListener("click", () => setStep(1));
+  const btnBackToYard = document.getElementById("btnLgBackToYard");
+  if (btnBackToYard) {
+    btnBackToYard.addEventListener("click", () => {
+      setStep(1);
+    });
+  }
 
   document.querySelectorAll("#view-lg-frequency .property-type-card").forEach(card => {
     card.addEventListener("click", () => {
       document.querySelectorAll("#view-lg-frequency .property-type-card").forEach(el => el.classList.remove("selected"));
       card.classList.add("selected");
-      lgData.frequency = card.getAttribute("data-freq");
-      calcPricing();
+      lgData.frequency = card.getAttribute("data-freq") || "Fortnightly Care";
     });
   });
 
-  document.getElementById("btnLgToInclusions").addEventListener("click", () => {
-    calcPricing();
-    setStep(3);
-  });
-
-  // --- Step 3: Inclusions & Extras Handlers ---
-  document.getElementById("btnLgBackToFreq").addEventListener("click", () => setStep(2));
-
-  document.querySelectorAll(".extra-selectable-card").forEach(card => {
-    card.addEventListener("click", () => {
-      card.classList.toggle("selected");
-      const name = card.getAttribute("data-extra");
-      const price = parseFloat(card.getAttribute("data-price"));
-
-      if (card.classList.contains("selected")) {
-        lgData.selectedExtras.push({ name, price });
-      } else {
-        lgData.selectedExtras = lgData.selectedExtras.filter(e => e.name !== name);
-      }
-      calcPricing();
+  const btnToSched = document.getElementById("btnLgToSchedule") || document.getElementById("btnLgToInclusions");
+  if (btnToSched) {
+    btnToSched.addEventListener("click", () => {
+      setStep(3);
     });
-  });
+  }
 
-  document.getElementById("btnLgToSchedule").addEventListener("click", () => {
-    calcPricing();
-    setStep(4);
-  });
-
-  // --- Step 4: Schedule Handlers ---
-  document.getElementById("btnLgBackToInclusions").addEventListener("click", () => setStep(3));
+  // --- Step 3: Date & Contact Handlers ---
+  const btnBackToFreq = document.getElementById("btnLgBackToFrequency") || document.getElementById("btnLgBackToInclusions");
+  if (btnBackToFreq) {
+    btnBackToFreq.addEventListener("click", () => {
+      setStep(2);
+    });
+  }
 
   const dateInput = document.getElementById("lgDate");
   const altDateInput = document.getElementById("lgAltDate");
@@ -238,6 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const validate = (ctrlId, inputId) => {
     const ctrl = document.getElementById(ctrlId);
     const input = document.getElementById(inputId);
+    if (!input || !ctrl) return true;
     if (!input.value.trim()) {
       ctrl.classList.add("has-error");
       return false;
@@ -246,82 +232,80 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   };
 
-  document.getElementById("lgScheduleForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    let valid = true;
+  const scheduleForm = document.getElementById("lgScheduleForm");
+  if (scheduleForm) {
+    scheduleForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let valid = true;
 
-    if (!validate("ctrl-lgFullName", "lgFullName")) valid = false;
-    if (!validate("ctrl-lgEmail", "lgEmail")) valid = false;
-    if (!validate("ctrl-lgPhone", "lgPhone")) valid = false;
-    if (!validate("ctrl-lgStreet", "lgStreet")) valid = false;
-    if (!validate("ctrl-lgSuburb", "lgSuburb")) valid = false;
-    if (!validate("ctrl-lgPostcode", "lgPostcode")) valid = false;
-    if (!validate("ctrl-lgDate", "lgDate")) valid = false;
+      if (!validate("ctrl-lgFullName", "lgFullName")) valid = false;
+      if (!validate("ctrl-lgEmail", "lgEmail")) valid = false;
+      if (!validate("ctrl-lgPhone", "lgPhone")) valid = false;
+      if (!validate("ctrl-lgStreet", "lgStreet")) valid = false;
+      if (!validate("ctrl-lgSuburb", "lgSuburb")) valid = false;
+      if (!validate("ctrl-lgPostcode", "lgPostcode")) valid = false;
+      if (!validate("ctrl-lgDate", "lgDate")) valid = false;
 
-    if (valid) {
-      lgData.schedule = {
-        fullName: document.getElementById("lgFullName").value.trim(),
-        email: document.getElementById("lgEmail").value.trim(),
-        phone: document.getElementById("lgPhone").value.trim(),
-        street: document.getElementById("lgStreet").value.trim(),
-        suburb: document.getElementById("lgSuburb").value.trim(),
-        postcode: document.getElementById("lgPostcode").value.trim(),
-        date: document.getElementById("lgDate").value,
-        altDate: document.getElementById("lgAltDate").value || "Not provided",
-        notes: document.getElementById("lgNotes").value.trim() || "None"
-      };
+      if (valid) {
+        lgData.schedule = {
+          fullName: (document.getElementById("lgFullName")?.value || "").trim(),
+          email: (document.getElementById("lgEmail")?.value || "").trim(),
+          phone: (document.getElementById("lgPhone")?.value || "").trim(),
+          street: (document.getElementById("lgStreet")?.value || "").trim(),
+          suburb: (document.getElementById("lgSuburb")?.value || "").trim(),
+          postcode: (document.getElementById("lgPostcode")?.value || "").trim(),
+          date: document.getElementById("lgDate")?.value || "",
+          altDate: (document.getElementById("lgAltDate")?.value || "").trim() || "None",
+          notes: (document.getElementById("lgNotes")?.value || "").trim() || "None"
+        };
 
-      // Populate Step 5: Service Information
-      document.getElementById("lgRevDetails").innerHTML = `
-        <div class="review-kv-row"><span class="kv-label">Yard size</span><span class="kv-value">${lgData.yardSize}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Condition</span><span class="kv-value">${lgData.condition}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Frequency</span><span class="kv-value">${lgData.frequency} care</span></div>
-      `;
+        // Format services display for Review
+        const formattedServices = lgData.services.map(s => {
+          if (s === "Other" && lgData.otherService) {
+            return `Other (${lgData.otherService})`;
+          }
+          return s;
+        }).join(", ");
 
-      // Populate Step 5: Price
-      const extrasStr = lgData.selectedExtras.length > 0 
-        ? lgData.selectedExtras.map(e => `${e.name} (+$${e.price.toFixed(2)})`).join("<br>") 
-        : "None selected";
+        // Populate Step 4: Service Information
+        const elRevDetails = document.getElementById("lgRevDetails");
+        if (elRevDetails) {
+          elRevDetails.innerHTML = `
+            <div class="review-kv-row"><span class="kv-label">Gardening type</span><span class="kv-value">${lgData.gardeningType}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Services required</span><span class="kv-value">${formattedServices}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Frequency</span><span class="kv-value">${lgData.frequency}</span></div>
+          `;
+        }
 
-      document.getElementById("lgRevPrice").innerHTML = `
-        <div class="review-kv-row">
-          <span class="kv-label">Base price</span>
-          <span class="kv-value">$${lgData.basePrice.toFixed(2)}</span>
-        </div>
-        <div class="review-kv-row">
-          <span class="kv-label">Selected extras</span>
-          <span class="kv-value">${extrasStr}</span>
-        </div>
-        <div class="review-kv-row">
-          <div class="kv-label-meta">
-            <span class="kv-label">Estimated total</span>
-            <small>(excluding GST)</small>
-          </div>
-          <span class="kv-value">$${lgData.totalPrice.toFixed(2)}</span>
-        </div>
-      `;
+        // Populate Step 4: Date & Contact
+        const s = lgData.schedule;
+        const elRevContact = document.getElementById("lgRevContact");
+        if (elRevContact) {
+          elRevContact.innerHTML = `
+            <div class="review-kv-row"><span class="kv-label">Preferred date</span><span class="kv-value">${s.date}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Alternative date</span><span class="kv-value">${s.altDate}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Name</span><span class="kv-value">${s.fullName}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Email</span><span class="kv-value">${s.email}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Mobile</span><span class="kv-value">${s.phone}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Service address</span><span class="kv-value">${s.street}, ${s.suburb} ${s.postcode}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Side gate access or pets notes</span><span class="kv-value">${s.notes}</span></div>
+          `;
+        }
 
-      // Populate Step 5: Date & Contact
-      const s = lgData.schedule;
-      document.getElementById("lgRevContact").innerHTML = `
-        <div class="review-kv-row"><span class="kv-label">Preferred date</span><span class="kv-value">${s.date}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Alternative date</span><span class="kv-value">${s.altDate}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Name</span><span class="kv-value">${s.fullName}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Email</span><span class="kv-value">${s.email}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Mobile</span><span class="kv-value">${s.phone}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Address</span><span class="kv-value">${s.street}, ${s.suburb} ${s.postcode}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Access notes</span><span class="kv-value">${s.notes}</span></div>
-      `;
+        setStep(4);
+      }
+    });
+  }
 
-      setStep(5);
-    }
-  });
-
-  // Review Edit Handlers
-  document.getElementById("btnBackToLgSchedule").addEventListener("click", () => setStep(4));
-  document.getElementById("btnEditLgYard").addEventListener("click", () => setStep(1));
-  document.getElementById("btnEditLgPrice").addEventListener("click", () => setStep(2));
-  document.getElementById("btnEditLgContact").addEventListener("click", () => setStep(4));
+  // --- Step 4: Review Actions & Edit Handlers ---
+  const btnBackToSched = document.getElementById("btnBackToLgSchedule");
+  if (btnBackToSched) btnBackToSched.addEventListener("click", () => setStep(3));
+  const btnEditYard = document.getElementById("btnEditLgYard");
+  if (btnEditYard) btnEditYard.addEventListener("click", () => setStep(1));
+  const btnEditFreq = document.getElementById("btnEditLgPrice");
+  if (btnEditFreq) btnEditFreq.addEventListener("click", () => setStep(2));
+  const btnEditContact = document.getElementById("btnEditLgContact");
+  if (btnEditContact) btnEditContact.addEventListener("click", () => setStep(3));
 
   const modal = document.getElementById("lgSuccessModal");
   const submitBtn = document.getElementById("btnSubmitLg");
@@ -334,10 +318,16 @@ document.addEventListener("DOMContentLoaded", () => {
           modal: modal,
           data: lgData
         });
-      } else {
+      } else if (modal) {
         modal.classList.add("active");
       }
     });
   }
-  document.getElementById("btnLgModalClose").addEventListener("click", () => window.location.href = "../../index.html");
+
+  const modalClose = document.getElementById("btnLgModalClose");
+  if (modalClose) {
+    modalClose.addEventListener("click", () => {
+      window.location.href = "../../index.html";
+    });
+  }
 });

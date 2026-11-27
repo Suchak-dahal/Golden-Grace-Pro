@@ -3,36 +3,35 @@ document.addEventListener("DOMContentLoaded", () => {
     propertyType: "House",
     bedrooms: 2,
     bathrooms: 1,
-    basePrice: 260,
-    selectedExtras: [],
-    totalPrice: 260,
+    isQuoteOnly: true,
     schedule: {}
   };
 
   const views = {
     property: document.getElementById("view-dc-property"),
-    inclusions: document.getElementById("view-dc-inclusions"),
     schedule: document.getElementById("view-dc-schedule"),
     review: document.getElementById("view-dc-review")
   };
 
   const steps = [
     document.getElementById("dcStep1"),
-    document.getElementById("dcStep2"),
-    document.getElementById("dcStep3"),
-    document.getElementById("dcStep4")
-  ];
+    document.getElementById("dcStep2") || document.getElementById("dcStep3"),
+    document.getElementById("dcStep3") || document.getElementById("dcStep4")
+  ].filter(Boolean);
+
   const lines = [
     document.getElementById("dcLine1"),
-    document.getElementById("dcLine2"),
-    document.getElementById("dcLine3")
-  ];
+    document.getElementById("dcLine2") || document.getElementById("dcLine3")
+  ].filter(Boolean);
 
   let currentStep = 1;
 
   function setStep(stepNum) {
     currentStep = stepNum;
-    Object.values(views).forEach(v => v.classList.remove("active"));
+    Object.values(views).forEach(v => {
+      if (v) v.classList.remove("active");
+    });
+
     steps.forEach((s, i) => {
       s.classList.remove("active", "completed");
       const c = s.querySelector(".step-num-circle");
@@ -47,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
         s.removeAttribute("role");
         s.removeAttribute("tabindex");
         s.removeAttribute("aria-label");
-        if (c) c.textContent = (stepNum === 1) ? "✓" : stepNum;
+        if (c) c.textContent = (stepNum === 1) ? "1" : stepNum;
       } else {
         s.removeAttribute("role");
         s.removeAttribute("tabindex");
@@ -61,12 +60,20 @@ document.addEventListener("DOMContentLoaded", () => {
       else l.classList.remove("active");
     });
 
-    if (stepNum === 1) views.property.classList.add("active");
-    if (stepNum === 2) views.inclusions.classList.add("active");
-    if (stepNum === 3) views.schedule.classList.add("active");
-    if (stepNum === 4) views.review.classList.add("active");
+    if (stepNum === 1 && views.property) views.property.classList.add("active");
+    if (stepNum === 2 && views.schedule) views.schedule.classList.add("active");
+    if (stepNum === 3 && views.review) views.review.classList.add("active");
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+        const bookingRoot = document.querySelector(".stepper-bar")?.closest("section[id], .booking-section, main")
+      || (typeof views !== "undefined" && (views.property || Object.values(views)[0])?.closest("section[id], .booking-section, main"))
+      || document.querySelector(".stepper-bar")?.parentElement;
+    if (bookingRoot) {
+      const headerOffset = 95;
+      const y = bookingRoot.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - headerOffset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   // Stepper Back Navigation Click Handlers
@@ -87,118 +94,84 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Exact Deep Cleaning Pricing Formula: 2 bed / 1 bath = $260.00
-  function calcPricing() {
-    let base = 200 + (dcData.bedrooms * 20) + (dcData.bathrooms * 20);
-    if (dcData.bedrooms === 2 && dcData.bathrooms === 1) base = 260; // Anchor from Image 3
-    dcData.basePrice = base;
-
-    const extrasSum = dcData.selectedExtras.reduce((sum, item) => sum + item.price, 0);
-    dcData.totalPrice = base + extrasSum;
-
-    // Update Step 2 Sidebar
-    document.getElementById("dcSideProp").textContent = dcData.propertyType;
-    document.getElementById("dcSideBed").textContent = dcData.bedrooms;
-    document.getElementById("dcSideBath").textContent = dcData.bathrooms;
-    document.getElementById("dcSideBase").textContent = `$${base.toFixed(2)}`;
-    document.getElementById("dcSideTotal").textContent = `$${dcData.totalPrice.toFixed(2)}`;
-    document.getElementById("dcBottomTotalPrice").textContent = `$${dcData.totalPrice.toFixed(2)}`;
-
-    // Update Step 3 Sidebar
-    document.getElementById("dcDcSideProp").textContent = dcData.propertyType;
-    document.getElementById("dcDcSideBed").textContent = dcData.bedrooms;
-    document.getElementById("dcDcSideBath").textContent = dcData.bathrooms;
-    document.getElementById("dcDcSideBase").textContent = `$${base.toFixed(2)}`;
-    document.getElementById("dcDcSideTotal").textContent = `$${dcData.totalPrice.toFixed(2)}`;
-
-    // Update Step 4 Sidebar
-    document.getElementById("dcRevSideProp").textContent = dcData.propertyType;
-    document.getElementById("dcRevSideBed").textContent = dcData.bedrooms;
-    document.getElementById("dcRevSideBath").textContent = dcData.bathrooms;
-    document.getElementById("dcRevSideBase").textContent = `$${base.toFixed(2)}`;
-    document.getElementById("dcRevSideTotal").textContent = `$${dcData.totalPrice.toFixed(2)}`;
-
-    // Step 2 Extras List
-    const extraBox = document.getElementById("dcSideExtrasContainer");
-    const extraList = document.getElementById("dcSideExtrasList");
-    if (dcData.selectedExtras.length > 0) {
-      extraBox.style.display = "block";
-      extraList.innerHTML = dcData.selectedExtras.map(e => `
-        <div class="quote-row"><span class="q-label">+ ${e.name}</span><span class="q-value">+$${e.price.toFixed(2)}</span></div>
-      `).join("");
-    } else {
-      extraBox.style.display = "none";
-      extraList.innerHTML = "";
-    }
-  }
-
-  // --- Step 1: Property Handlers ---
+  // Property Selection Cards
   document.querySelectorAll(".property-type-card").forEach(c => {
     c.addEventListener("click", () => {
       document.querySelectorAll(".property-type-card").forEach(el => el.classList.remove("selected"));
       c.classList.add("selected");
-      dcData.propertyType = c.getAttribute("data-prop");
-      calcPricing();
+      dcData.propertyType = c.getAttribute("data-prop") || "House";
     });
   });
 
+  // Bedroom & Bathroom Counters
   const valBed = document.getElementById("valDcBedrooms");
-  document.getElementById("btnDcBedMinus").addEventListener("click", () => {
-    if (dcData.bedrooms > 1) { dcData.bedrooms--; valBed.textContent = dcData.bedrooms; calcPricing(); }
-  });
-  document.getElementById("btnDcBedPlus").addEventListener("click", () => {
-    if (dcData.bedrooms < 10) { dcData.bedrooms++; valBed.textContent = dcData.bedrooms; calcPricing(); }
-  });
+  const btnBedMinus = document.getElementById("btnDcBedMinus");
+  if (btnBedMinus) {
+    btnBedMinus.addEventListener("click", () => {
+      if (dcData.bedrooms > 1) {
+        dcData.bedrooms--;
+        if (valBed) valBed.textContent = dcData.bedrooms;
+      }
+    });
+  }
+  const btnBedPlus = document.getElementById("btnDcBedPlus");
+  if (btnBedPlus) {
+    btnBedPlus.addEventListener("click", () => {
+      if (dcData.bedrooms < 10) {
+        dcData.bedrooms++;
+        if (valBed) valBed.textContent = dcData.bedrooms;
+      }
+    });
+  }
 
   const valBath = document.getElementById("valDcBathrooms");
-  document.getElementById("btnDcBathMinus").addEventListener("click", () => {
-    if (dcData.bathrooms > 1) { dcData.bathrooms--; valBath.textContent = dcData.bathrooms; calcPricing(); }
-  });
-  document.getElementById("btnDcBathPlus").addEventListener("click", () => {
-    if (dcData.bathrooms < 10) { dcData.bathrooms++; valBath.textContent = dcData.bathrooms; calcPricing(); }
-  });
-
-  document.getElementById("btnDcToInclusions").addEventListener("click", () => {
-    calcPricing();
-    setStep(2);
-  });
-
-  // --- Step 2: Inclusions & Extras Handlers ---
-  document.getElementById("btnDcBackToProp").addEventListener("click", () => setStep(1));
-
-  document.querySelectorAll(".extra-selectable-card").forEach(card => {
-    card.addEventListener("click", () => {
-      card.classList.toggle("selected");
-      const name = card.getAttribute("data-extra");
-      const price = parseFloat(card.getAttribute("data-price"));
-
-      if (card.classList.contains("selected")) {
-        dcData.selectedExtras.push({ name, price });
-      } else {
-        dcData.selectedExtras = dcData.selectedExtras.filter(e => e.name !== name);
+  const btnBathMinus = document.getElementById("btnDcBathMinus");
+  if (btnBathMinus) {
+    btnBathMinus.addEventListener("click", () => {
+      if (dcData.bathrooms > 1) {
+        dcData.bathrooms--;
+        if (valBath) valBath.textContent = dcData.bathrooms;
       }
-      calcPricing();
     });
-  });
+  }
+  const btnBathPlus = document.getElementById("btnDcBathPlus");
+  if (btnBathPlus) {
+    btnBathPlus.addEventListener("click", () => {
+      if (dcData.bathrooms < 10) {
+        dcData.bathrooms++;
+        if (valBath) valBath.textContent = dcData.bathrooms;
+      }
+    });
+  }
 
-  document.getElementById("btnDcToSchedule").addEventListener("click", () => {
-    calcPricing();
-    setStep(3);
-  });
+  // Step 1 Continue -> Step 2
+  const btnToSched = document.getElementById("btnDcToSchedule") || document.getElementById("btnDcToInclusions");
+  if (btnToSched) {
+    btnToSched.addEventListener("click", () => {
+      setStep(2);
+    });
+  }
 
-  // --- Step 3: Date & Contact Handlers ---
-  document.getElementById("btnDcBackToInclusions").addEventListener("click", () => setStep(2));
+  // Step 2 Back -> Step 1
+  const btnBackToProp = document.getElementById("btnDcBackToProp") || document.getElementById("btnDcBackToInclusions");
+  if (btnBackToProp) {
+    btnBackToProp.addEventListener("click", () => {
+      setStep(1);
+    });
+  }
 
-  // Disable past calendar dates
-  const dateInput = document.getElementById("dcDate");
-  const altDateInput = document.getElementById("dcAltDate");
+  // Date constraints
+  const dcDateInput = document.getElementById("dcDate");
+  const dcAltDateInput = document.getElementById("dcAltDate");
   const today = new Date().toISOString().split("T")[0];
-  if (dateInput) dateInput.setAttribute("min", today);
-  if (altDateInput) altDateInput.setAttribute("min", today);
+  if (dcDateInput) dcDateInput.setAttribute("min", today);
+  if (dcAltDateInput) dcAltDateInput.setAttribute("min", today);
 
+  // Field validation
   const validate = (ctrlId, inputId) => {
     const ctrl = document.getElementById(ctrlId);
     const input = document.getElementById(inputId);
+    if (!input || !ctrl) return true;
     if (!input.value.trim()) {
       ctrl.classList.add("has-error");
       return false;
@@ -207,84 +180,75 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   };
 
-  document.getElementById("dcScheduleForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    let valid = true;
+  // Step 2 Form Submit -> Step 3
+  const scheduleForm = document.getElementById("dcScheduleForm");
+  if (scheduleForm) {
+    scheduleForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let valid = true;
 
-    if (!validate("ctrl-dcFullName", "dcFullName")) valid = false;
-    if (!validate("ctrl-dcEmail", "dcEmail")) valid = false;
-    if (!validate("ctrl-dcPhone", "dcPhone")) valid = false;
-    if (!validate("ctrl-dcStreet", "dcStreet")) valid = false;
-    if (!validate("ctrl-dcSuburb", "dcSuburb")) valid = false;
-    if (!validate("ctrl-dcPostcode", "dcPostcode")) valid = false;
-    if (!validate("ctrl-dcDate", "dcDate")) valid = false;
+      if (!validate("ctrl-dcFullName", "dcFullName")) valid = false;
+      if (!validate("ctrl-dcEmail", "dcEmail")) valid = false;
+      if (!validate("ctrl-dcPhone", "dcPhone")) valid = false;
+      if (!validate("ctrl-dcStreet", "dcStreet")) valid = false;
+      if (!validate("ctrl-dcSuburb", "dcSuburb")) valid = false;
+      if (!validate("ctrl-dcPostcode", "dcPostcode")) valid = false;
+      if (!validate("ctrl-dcDate", "dcDate")) valid = false;
 
-    if (valid) {
-      dcData.schedule = {
-        fullName: document.getElementById("dcFullName").value.trim(),
-        email: document.getElementById("dcEmail").value.trim(),
-        phone: document.getElementById("dcPhone").value.trim(),
-        street: document.getElementById("dcStreet").value.trim(),
-        suburb: document.getElementById("dcSuburb").value.trim(),
-        postcode: document.getElementById("dcPostcode").value.trim(),
-        date: document.getElementById("dcDate").value,
-        altDate: document.getElementById("dcAltDate").value || "Not provided",
-        notes: document.getElementById("dcNotes").value.trim() || "None"
-      };
+      if (valid) {
+        dcData.schedule = {
+          fullName: (document.getElementById("dcFullName")?.value || "").trim(),
+          email: (document.getElementById("dcEmail")?.value || "").trim(),
+          phone: (document.getElementById("dcPhone")?.value || "").trim(),
+          street: (document.getElementById("dcStreet")?.value || "").trim(),
+          suburb: (document.getElementById("dcSuburb")?.value || "").trim(),
+          postcode: (document.getElementById("dcPostcode")?.value || "").trim(),
+          date: document.getElementById("dcDate")?.value || "",
+          altDate: (document.getElementById("dcAltDate")?.value || "").trim() || "None",
+          notes: (document.getElementById("dcNotes")?.value || "").trim() || "None"
+        };
 
-      // Populate Step 4: Service Information matching Image 7
-      document.getElementById("dcRevDetails").innerHTML = `
-        <div class="review-kv-row"><span class="kv-label">Property type</span><span class="kv-value">${dcData.propertyType}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Bedrooms</span><span class="kv-value">${dcData.bedrooms}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Bathrooms</span><span class="kv-value">${dcData.bathrooms}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Package</span><span class="kv-value">${dcData.bedrooms} bed / ${dcData.bathrooms} bath</span></div>
-      `;
+        // 1. Service Information
+        const revDetails = document.getElementById("dcRevDetails");
+        if (revDetails) {
+          revDetails.innerHTML = `
+            <div class="review-kv-row"><span class="kv-label">Property type</span><span class="kv-value">${dcData.propertyType}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Bedrooms</span><span class="kv-value">${dcData.bedrooms}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Bathrooms</span><span class="kv-value">${dcData.bathrooms}</span></div>
+          `;
+        }
 
-      // Populate Step 4: Price Breakdown matching Image 7
-      const extrasStr = dcData.selectedExtras.length > 0 
-        ? dcData.selectedExtras.map(e => `${e.name} (+$${e.price.toFixed(2)})`).join("<br>") 
-        : "None selected";
+        // 2. Date & Contact
+        const s = dcData.schedule;
+        const revContact = document.getElementById("dcRevContact");
+        if (revContact) {
+          revContact.innerHTML = `
+            <div class="review-kv-row"><span class="kv-label">Preferred date</span><span class="kv-value">${s.date}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Alternative date</span><span class="kv-value">${s.altDate}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Name</span><span class="kv-value">${s.fullName}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Email</span><span class="kv-value">${s.email}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Mobile</span><span class="kv-value">${s.phone}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Address</span><span class="kv-value">${s.street}, ${s.suburb} ${s.postcode}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Access notes</span><span class="kv-value">${s.notes}</span></div>
+          `;
+        }
 
-      document.getElementById("dcRevPrice").innerHTML = `
-        <div class="review-kv-row">
-          <span class="kv-label">Base price</span>
-          <span class="kv-value">$${dcData.basePrice.toFixed(2)}</span>
-        </div>
-        <div class="review-kv-row">
-          <span class="kv-label">Selected extras</span>
-          <span class="kv-value">${extrasStr}</span>
-        </div>
-        <div class="review-kv-row">
-          <div class="kv-label-meta">
-            <span class="kv-label">Estimated total</span>
-            <small>(excluding GST)</small>
-          </div>
-          <span class="kv-value">$${dcData.totalPrice.toFixed(2)}</span>
-        </div>
-      `;
+        setStep(3);
+      }
+    });
+  }
 
-      // Populate Step 4: Date & Contact matching Image 7
-      const s = dcData.schedule;
-      document.getElementById("dcRevContact").innerHTML = `
-        <div class="review-kv-row"><span class="kv-label">Preferred date</span><span class="kv-value">${s.date}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Alternative date</span><span class="kv-value">${s.altDate}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Name</span><span class="kv-value">${s.fullName}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Email</span><span class="kv-value">${s.email}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Mobile</span><span class="kv-value">${s.phone}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Address</span><span class="kv-value">${s.street}, ${s.suburb} ${s.postcode}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Access notes</span><span class="kv-value">${s.notes}</span></div>
-      `;
+  // Review Edit Links
+  const btnBackSched = document.getElementById("btnBackToDcSchedule");
+  if (btnBackSched) btnBackSched.addEventListener("click", () => setStep(2));
+  const btnEditProp = document.getElementById("btnEditDcProperty");
+  if (btnEditProp) btnEditProp.addEventListener("click", () => setStep(1));
+  const btnEditContact = document.getElementById("btnEditDcContact");
+  if (btnEditContact) btnEditContact.addEventListener("click", () => setStep(2));
+  const btnEditInc = document.getElementById("btnEditDcInclusions");
+  if (btnEditInc) btnEditInc.addEventListener("click", () => setStep(1));
 
-      setStep(4);
-    }
-  });
-
-  // --- Step 4: Review Actions & Edit Handlers ---
-  document.getElementById("btnBackToDcSchedule").addEventListener("click", () => setStep(3));
-  document.getElementById("btnEditDcProperty").addEventListener("click", () => setStep(1));
-  document.getElementById("btnEditDcInclusions").addEventListener("click", () => setStep(2));
-  document.getElementById("btnEditDcContact").addEventListener("click", () => setStep(3));
-
+  // Modal and Submission
   const modal = document.getElementById("dcSuccessModal");
   const submitBtn = document.getElementById("btnSubmitDc");
   if (submitBtn) {
@@ -296,10 +260,16 @@ document.addEventListener("DOMContentLoaded", () => {
           modal: modal,
           data: dcData
         });
-      } else {
+      } else if (modal) {
         modal.classList.add("active");
       }
     });
   }
-  document.getElementById("btnDcModalClose").addEventListener("click", () => window.location.href = "../../index.html");
+
+  const modalCloseBtn = document.getElementById("btnDcModalClose");
+  if (modalCloseBtn) {
+    modalCloseBtn.addEventListener("click", () => {
+      window.location.href = "../../index.html";
+    });
+  }
 });

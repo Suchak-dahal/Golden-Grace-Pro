@@ -2,6 +2,14 @@
 <html lang="en-AU">
 
 <head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WLCL57JC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Commercial, Residential Cleaning &amp; Gardening Perth | Golden Grace Services</title>
@@ -17,6 +25,9 @@
     content="Police-cleared &amp; insured Perth team for commercial office cleaning, house &amp; vacate cleans, pressure washing, window cleaning, rubbish removal, and complete gardening. Get a free quote." />
   <meta property="og:url" content="https://www.goldengrace.com.au/perth-cleaning-gardening.html" />
   <meta property="og:site_name" content="Golden Grace Services" />
+  <meta name="theme-color" content="#1B4332" />
+  <link rel="icon" href="Photo/Logo.jpeg" />
+  <link rel="apple-touch-icon" href="Photo/Logo.jpeg" />
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -65,11 +76,9 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
-    rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -108,7 +117,7 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-main);
       background-color: var(--white);
       line-height: 1.6;
@@ -129,6 +138,87 @@
       max-width: 1140px;
       margin: 0 auto;
       padding: 0 20px;
+    }
+
+    
+    /* Top Announcement Bar (Shree Cleaning reference layout) */
+    .gg-topbar {
+      background: #092116;
+      border-bottom: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.4;
+      position: relative;
+      z-index: 950;
+      width: 100%;
+    }
+    .gg-topbar .gg-container,
+    .gg-topbar__inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 42px;
+      padding: 10px 24px;
+      box-sizing: border-box;
+    }
+    .gg-topbar__links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .gg-topbar__phone,
+    .gg-topbar__email {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+      transition: color 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+    .gg-topbar__phone:hover,
+    .gg-topbar__email:hover {
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .gg-topbar__phone svg {
+      color: #D4AF37;
+      flex-shrink: 0;
+      display: block;
+      width: 15px;
+      height: 15px;
+    }
+    .gg-topbar__phone span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .gg-topbar__phone strong {
+      color: #D4AF37;
+      font-weight: 700;
+    }
+    @media (max-width: 767px) {
+      .gg-topbar .gg-container,
+      .gg-topbar__inner {
+        min-height: 36px;
+        padding: 8px 12px;
+        justify-content: center;
+      }
+      .gg-topbar__links {
+        justify-content: center;
+        width: 100%;
+        gap: 24px;
+      }
+      .gg-topbar__email {
+        display: none !important;
+      }
+      .gg-topbar__phone {
+        font-size: 12.5px;
+      }
     }
 
     /* 1. Top Sticky Navbar (#d4e6d8) */
@@ -172,7 +262,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-weight: 800;
       font-size: 1rem;
       border: 1.5px solid var(--gg-gold);
@@ -188,7 +278,7 @@
     }
 
     .brand-title {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-weight: 700;
       font-size: 1.24rem;
       color: var(--gg-gold-brand);
@@ -309,7 +399,7 @@
       transform: rotate(12deg) scale(1.1);
     }
 
-    /* 3. Primary Navbar CTA Pill: Get a Free Quote (matches .btn-nav-book in index.html) */
+    /* 3. Primary Navbar CTA Pill: Get a Free Quote (matches .btn-nav-book in home) */
     .btn-nav-book,
     .navbar .btn-gold,
     .nav-quote-btn {
@@ -541,7 +631,7 @@
     }
 
     .hero-curved h1 {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-size: 2.95rem;
       line-height: 1.14;
       font-weight: 700;
@@ -657,7 +747,7 @@
     }
 
     .split-about h2 {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-size: 2.25rem;
       color: var(--gg-emerald);
       margin-bottom: 14px;
@@ -719,7 +809,7 @@
     }
 
     .stat-card .num {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-size: 2rem;
       font-weight: 800;
       color: var(--gg-emerald);
@@ -756,7 +846,7 @@
     }
 
     .mid-banner-curved h2 {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-size: 2.35rem;
       margin-bottom: 12px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
@@ -802,7 +892,7 @@
     }
 
     .floating-form-box h3 {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-size: 1.85rem;
       color: var(--gg-emerald);
       margin-bottom: 6px;
@@ -1069,7 +1159,7 @@
     }
 
     .quote-modal-title {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-size: 2.15rem;
       font-weight: 700;
       color: #1c3d2d;
@@ -1124,7 +1214,7 @@
     }
 
     .section-header-center h2 {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-size: 2.25rem;
       color: var(--gg-emerald);
       margin-bottom: 10px;
@@ -1189,7 +1279,7 @@
     }
 
     .pillar-card h3 {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-size: 1.45rem;
       font-weight: 700;
       color: var(--gg-emerald);
@@ -1284,7 +1374,7 @@
     }
 
     .provider-arch-top h2 {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-size: 2.25rem;
       margin-top: 6px;
     }
@@ -1478,7 +1568,7 @@
     }
 
     .sage-cta-box h3 {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-size: 1.65rem;
       color: var(--gg-emerald);
       margin-bottom: 4px;
@@ -1556,7 +1646,7 @@
     }
 
     .footer-col h4 {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-size: 1.15rem;
       font-weight: 700;
       color: #C59B47;
@@ -1578,7 +1668,7 @@
     }
 
     .footer-brand-title {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
       font-weight: 700;
       font-size: 1.20rem;
       color: #c5a059;
@@ -2103,9 +2193,11 @@
     h2 .std-amp,
     h3 .std-amp,
     h4 .std-amp,
+    .hero-title .std-amp,
+    .section-title .std-amp,
     .std-amp,
     .word.std-amp {
-      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
       font-style: normal !important;
       font-weight: inherit !important;
     }
@@ -2115,6 +2207,19 @@
 <body>
 
   <!-- 1. Top Sticky Navbar -->
+    <!-- Top Announcement Bar (Shree Cleaning reference layout) -->
+  <div class="gg-topbar">
+    <div class="gg-container gg-topbar__inner">
+      <div class="gg-topbar__links">
+        <a href="tel:+61485903551" class="gg-topbar__phone">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Call us for a free quote <strong>+61 485 903 551</strong></span>
+        </a>
+        <a href="mailto:info@goldengrace.com.au" class="gg-topbar__email">info@goldengrace.com.au</a>
+      </div>
+    </div>
+  </div>
+
   <header class="navbar">
     <div class="container">
       <a href="perth-cleaning-gardening.html" class="brand" aria-label="Golden Grace Services Home">
@@ -2122,11 +2227,10 @@
           style="height: 48px; width: 48px; border-radius: 50%; object-fit: cover; display: block;" />
         <div class="brand-text-wrap">
           <span class="brand-title"
-            style="color: #c5a059; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.24rem;">Golden
+            style="color: #c5a059; font-family: 'Plus Jakarta Sans', Georgia, serif; font-weight: 700; font-size: 1.24rem;">Golden
             Grace</span>
           <span class="brand-sub"
-            style="color: #c5a059; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 2px;">CLEANING
-            AND GARDENING SERVICES</span>
+            style="color: #c5a059; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 2px;">CLEANING AND GARDENING SOLUTIONS</span>
         </div>
       </a>
 
@@ -2301,8 +2405,8 @@
       <form id="goldenGraceQuoteForm" novalidate>
         <div class="form-2col">
           <div class="field-block">
-            <label class="field-label" for="fullName">Full Name <span class="req">*</span></label>
-            <input type="text" id="fullName" required />
+            <label class="field-label" for="fullName">Name <span class="req">*</span></label>
+            <input type="text" id="fullName" required placeholder="Enter your name" />
           </div>
           <div class="field-block">
             <label class="field-label" for="serviceCategory">Service Division <span class="req">*</span></label>
@@ -2677,7 +2781,7 @@
               style="height: 48px; width: 48px; border-radius: 50%; object-fit: cover; display: block;" />
             <div class="footer-brand-text">
               <span class="footer-brand-title">Golden Grace</span>
-              <span class="footer-brand-sub">CLEANING AND GARDENING SERVICES</span>
+              <span class="footer-brand-sub">CLEANING AND GARDENING SOLUTIONS</span>
             </div>
           </a>
           <p class="footer-trust-p">
@@ -2826,7 +2930,7 @@
       <h3 id="modalTitle" class="quote-modal-title">Thank You!</h3>
       <p id="modalUserMessage" class="quote-modal-message">
         Thank you, <strong id="modalCustomerName">valued customer</strong>! Your quote request has been received
-        successfully. The Golden Grace Services team in Perth will get back to you shortly within 24 hours.
+        successfully. The Golden Grace Services team in Perth will get back to you shortly within 24 hours. For any urgent inquiries, please call us directly on <a href="tel:+61485903551" style="color: #deb448; font-weight: 600; text-decoration: underline;">+61 485 903 551</a> or email <a href="mailto:info@goldengrace.com.au" style="color: #deb448; font-weight: 600; text-decoration: underline;">info@goldengrace.com.au</a>.
       </p>
       <div class="quote-modal-actions">
         <button type="button" class="btn btn-gold modal-ok-btn" id="modalOkBtn" onclick="closeQuoteModal()"
@@ -2853,7 +2957,7 @@
           </div>
           <div>
             <h3 id="privacyModalTitle"
-              style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; color: #1c3d2d; margin: 0; font-weight: 700; line-height: 1.2;">
+              style="font-family: 'Plus Jakarta Sans', Georgia, serif; font-size: 1.35rem; color: #1c3d2d; margin: 0; font-weight: 700; line-height: 1.2;">
               Privacy Policy</h3>
             <span
               style="font-size: 0.75rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;">Golden

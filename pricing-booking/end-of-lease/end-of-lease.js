@@ -3,36 +3,35 @@ document.addEventListener("DOMContentLoaded", () => {
     propertyType: "House",
     bedrooms: 3,
     bathrooms: 3,
-    basePrice: 435,
-    selectedExtras: [],
-    totalPrice: 435,
+    isQuoteOnly: true,
     schedule: {}
   };
 
   const views = {
     property: document.getElementById("view-eol-property"),
-    inclusions: document.getElementById("view-eol-inclusions"),
     schedule: document.getElementById("view-eol-schedule"),
     review: document.getElementById("view-eol-review")
   };
 
   const steps = [
     document.getElementById("eolStep1"),
-    document.getElementById("eolStep2"),
-    document.getElementById("eolStep3"),
-    document.getElementById("eolStep4")
-  ];
+    document.getElementById("eolStep2") || document.getElementById("eolStep3"),
+    document.getElementById("eolStep3") || document.getElementById("eolStep4")
+  ].filter(Boolean);
+
   const lines = [
     document.getElementById("eolLine1"),
-    document.getElementById("eolLine2"),
-    document.getElementById("eolLine3")
-  ];
+    document.getElementById("eolLine2") || document.getElementById("eolLine3")
+  ].filter(Boolean);
 
   let currentStep = 1;
 
   function setStep(stepNum) {
     currentStep = stepNum;
-    Object.values(views).forEach(v => v.classList.remove("active"));
+    Object.values(views).forEach(v => {
+      if (v) v.classList.remove("active");
+    });
+
     steps.forEach((s, i) => {
       s.classList.remove("active", "completed");
       const c = s.querySelector(".step-num-circle");
@@ -47,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
         s.removeAttribute("role");
         s.removeAttribute("tabindex");
         s.removeAttribute("aria-label");
-        if (c) c.textContent = (stepNum === 1) ? "✓" : stepNum;
+        if (c) c.textContent = (stepNum === 1) ? "1" : stepNum;
       } else {
         s.removeAttribute("role");
         s.removeAttribute("tabindex");
@@ -61,12 +60,20 @@ document.addEventListener("DOMContentLoaded", () => {
       else l.classList.remove("active");
     });
 
-    if (stepNum === 1) views.property.classList.add("active");
-    if (stepNum === 2) views.inclusions.classList.add("active");
-    if (stepNum === 3) views.schedule.classList.add("active");
-    if (stepNum === 4) views.review.classList.add("active");
+    if (stepNum === 1 && views.property) views.property.classList.add("active");
+    if (stepNum === 2 && views.schedule) views.schedule.classList.add("active");
+    if (stepNum === 3 && views.review) views.review.classList.add("active");
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+        const bookingRoot = document.querySelector(".stepper-bar")?.closest("section[id], .booking-section, main")
+      || (typeof views !== "undefined" && (views.property || Object.values(views)[0])?.closest("section[id], .booking-section, main"))
+      || document.querySelector(".stepper-bar")?.parentElement;
+    if (bookingRoot) {
+      const headerOffset = 95;
+      const y = bookingRoot.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - headerOffset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   // Stepper Back Navigation Click Handlers
@@ -87,108 +94,84 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  function calcPricing() {
-    let base = 315 + (eolData.bedrooms * 40) + (eolData.bathrooms * 20);
-    if (eolData.bedrooms === 2 && eolData.bathrooms === 2) base = 435;
-    eolData.basePrice = base;
-
-    const extrasSum = eolData.selectedExtras.reduce((sum, item) => sum + item.price, 0);
-    eolData.totalPrice = base + extrasSum;
-
-    // Inclusions sidebar
-    document.getElementById("eolSideProp").textContent = eolData.propertyType;
-    document.getElementById("eolSideBed").textContent = eolData.bedrooms;
-    document.getElementById("eolSideBath").textContent = eolData.bathrooms;
-    document.getElementById("eolSideBase").textContent = `$${base.toFixed(2)}`;
-    document.getElementById("eolSideTotal").textContent = `$${eolData.totalPrice.toFixed(2)}`;
-    document.getElementById("eolBottomTotalPrice").textContent = `$${eolData.totalPrice.toFixed(2)}`;
-
-    // Date & Contact sidebar
-    document.getElementById("eolDcSideProp").textContent = eolData.propertyType;
-    document.getElementById("eolDcSideBed").textContent = eolData.bedrooms;
-    document.getElementById("eolDcSideBath").textContent = eolData.bathrooms;
-    document.getElementById("eolDcSideBase").textContent = `$${base.toFixed(2)}`;
-    document.getElementById("eolDcSideTotal").textContent = `$${eolData.totalPrice.toFixed(2)}`;
-
-    const extraBox = document.getElementById("eolSideExtrasContainer");
-    const extraList = document.getElementById("eolSideExtrasList");
-    if (eolData.selectedExtras.length > 0) {
-      extraBox.style.display = "block";
-      extraList.innerHTML = eolData.selectedExtras.map(e => `
-        <div class="quote-row"><span class="q-label">+ ${e.name}</span><span class="q-value">+$${e.price.toFixed(2)}</span></div>
-      `).join("");
-    } else {
-      extraBox.style.display = "none";
-      extraList.innerHTML = "";
-    }
-  }
-
-  // Property Selection
+  // Property Selection Cards
   document.querySelectorAll(".property-type-card").forEach(c => {
     c.addEventListener("click", () => {
       document.querySelectorAll(".property-type-card").forEach(el => el.classList.remove("selected"));
       c.classList.add("selected");
-      eolData.propertyType = c.getAttribute("data-prop");
-      calcPricing();
+      eolData.propertyType = c.getAttribute("data-prop") || "House";
     });
   });
 
+  // Bedroom & Bathroom Counters
   const valBed = document.getElementById("valEolBedrooms");
-  document.getElementById("btnEolBedMinus").addEventListener("click", () => {
-    if (eolData.bedrooms > 1) { eolData.bedrooms--; valBed.textContent = eolData.bedrooms; calcPricing(); }
-  });
-  document.getElementById("btnEolBedPlus").addEventListener("click", () => {
-    if (eolData.bedrooms < 10) { eolData.bedrooms++; valBed.textContent = eolData.bedrooms; calcPricing(); }
-  });
+  const btnBedMinus = document.getElementById("btnEolBedMinus");
+  if (btnBedMinus) {
+    btnBedMinus.addEventListener("click", () => {
+      if (eolData.bedrooms > 1) {
+        eolData.bedrooms--;
+        if (valBed) valBed.textContent = eolData.bedrooms;
+      }
+    });
+  }
+  const btnBedPlus = document.getElementById("btnEolBedPlus");
+  if (btnBedPlus) {
+    btnBedPlus.addEventListener("click", () => {
+      if (eolData.bedrooms < 10) {
+        eolData.bedrooms++;
+        if (valBed) valBed.textContent = eolData.bedrooms;
+      }
+    });
+  }
 
   const valBath = document.getElementById("valEolBathrooms");
-  document.getElementById("btnEolBathMinus").addEventListener("click", () => {
-    if (eolData.bathrooms > 1) { eolData.bathrooms--; valBath.textContent = eolData.bathrooms; calcPricing(); }
-  });
-  document.getElementById("btnEolBathPlus").addEventListener("click", () => {
-    if (eolData.bathrooms < 10) { eolData.bathrooms++; valBath.textContent = eolData.bathrooms; calcPricing(); }
-  });
-
-  document.getElementById("btnEolToInclusions").addEventListener("click", () => {
-    calcPricing();
-    setStep(2);
-  });
-
-  // Inclusions Screen
-  document.getElementById("btnEolBackToProp").addEventListener("click", () => setStep(1));
-
-  document.querySelectorAll(".extra-selectable-card").forEach(card => {
-    card.addEventListener("click", () => {
-      card.classList.toggle("selected");
-      const name = card.getAttribute("data-extra");
-      const price = parseFloat(card.getAttribute("data-price"));
-
-      if (card.classList.contains("selected")) {
-        eolData.selectedExtras.push({ name, price });
-      } else {
-        eolData.selectedExtras = eolData.selectedExtras.filter(e => e.name !== name);
+  const btnBathMinus = document.getElementById("btnEolBathMinus");
+  if (btnBathMinus) {
+    btnBathMinus.addEventListener("click", () => {
+      if (eolData.bathrooms > 1) {
+        eolData.bathrooms--;
+        if (valBath) valBath.textContent = eolData.bathrooms;
       }
-      calcPricing();
     });
-  });
+  }
+  const btnBathPlus = document.getElementById("btnEolBathPlus");
+  if (btnBathPlus) {
+    btnBathPlus.addEventListener("click", () => {
+      if (eolData.bathrooms < 10) {
+        eolData.bathrooms++;
+        if (valBath) valBath.textContent = eolData.bathrooms;
+      }
+    });
+  }
 
-  document.getElementById("btnEolToSchedule").addEventListener("click", () => {
-    calcPricing();
-    setStep(3);
-  });
+  // Step 1 Continue -> Step 2
+  const btnToSched = document.getElementById("btnEolToSchedule") || document.getElementById("btnEolToInclusions");
+  if (btnToSched) {
+    btnToSched.addEventListener("click", () => {
+      setStep(2);
+    });
+  }
 
-  // Date & Contact
-  document.getElementById("btnEolBackToInclusions").addEventListener("click", () => setStep(2));
+  // Step 2 Back -> Step 1
+  const btnBackToProp = document.getElementById("btnEolBackToProp") || document.getElementById("btnEolBackToInclusions");
+  if (btnBackToProp) {
+    btnBackToProp.addEventListener("click", () => {
+      setStep(1);
+    });
+  }
 
+  // Date constraints
   const eolDateInput = document.getElementById("eolDate");
   const eolAltDateInput = document.getElementById("eolAltDate");
   const today = new Date().toISOString().split("T")[0];
   if (eolDateInput) eolDateInput.setAttribute("min", today);
   if (eolAltDateInput) eolAltDateInput.setAttribute("min", today);
 
+  // Field validation
   const validate = (ctrlId, inputId) => {
     const ctrl = document.getElementById(ctrlId);
     const input = document.getElementById(inputId);
+    if (!input || !ctrl) return true;
     if (!input.value.trim()) {
       ctrl.classList.add("has-error");
       return false;
@@ -197,83 +180,75 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   };
 
-  document.getElementById("eolScheduleForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    let valid = true;
+  // Step 2 Form Submit -> Step 3
+  const scheduleForm = document.getElementById("eolScheduleForm");
+  if (scheduleForm) {
+    scheduleForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let valid = true;
 
-    if (!validate("ctrl-eolFullName", "eolFullName")) valid = false;
-    if (!validate("ctrl-eolEmail", "eolEmail")) valid = false;
-    if (!validate("ctrl-eolPhone", "eolPhone")) valid = false;
-    if (!validate("ctrl-eolStreet", "eolStreet")) valid = false;
-    if (!validate("ctrl-eolSuburb", "eolSuburb")) valid = false;
-    if (!validate("ctrl-eolPostcode", "eolPostcode")) valid = false;
-    if (!validate("ctrl-eolDate", "eolDate")) valid = false;
+      if (!validate("ctrl-eolFullName", "eolFullName")) valid = false;
+      if (!validate("ctrl-eolEmail", "eolEmail")) valid = false;
+      if (!validate("ctrl-eolPhone", "eolPhone")) valid = false;
+      if (!validate("ctrl-eolStreet", "eolStreet")) valid = false;
+      if (!validate("ctrl-eolSuburb", "eolSuburb")) valid = false;
+      if (!validate("ctrl-eolPostcode", "eolPostcode")) valid = false;
+      if (!validate("ctrl-eolDate", "eolDate")) valid = false;
 
-    if (valid) {
-      eolData.schedule = {
-        fullName: document.getElementById("eolFullName").value.trim(),
-        email: document.getElementById("eolEmail").value.trim(),
-        phone: document.getElementById("eolPhone").value.trim(),
-        street: document.getElementById("eolStreet").value.trim(),
-        suburb: document.getElementById("eolSuburb").value.trim(),
-        postcode: document.getElementById("eolPostcode").value.trim(),
-        date: document.getElementById("eolDate").value,
-        altDate: document.getElementById("eolAltDate").value || "None",
-        notes: document.getElementById("eolNotes").value.trim() || "None"
-      };
+      if (valid) {
+        eolData.schedule = {
+          fullName: (document.getElementById("eolFullName")?.value || "").trim(),
+          email: (document.getElementById("eolEmail")?.value || "").trim(),
+          phone: (document.getElementById("eolPhone")?.value || "").trim(),
+          street: (document.getElementById("eolStreet")?.value || "").trim(),
+          suburb: (document.getElementById("eolSuburb")?.value || "").trim(),
+          postcode: (document.getElementById("eolPostcode")?.value || "").trim(),
+          date: document.getElementById("eolDate")?.value || "",
+          altDate: (document.getElementById("eolAltDate")?.value || "").trim() || "None",
+          notes: (document.getElementById("eolNotes")?.value || "").trim() || "None"
+        };
 
-      // Review Details
-      document.getElementById("eolRevDetails").innerHTML = `
-        <div class="review-kv-row"><span class="kv-label">Property type</span><span class="kv-value">${eolData.propertyType}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Bedrooms</span><span class="kv-value">${eolData.bedrooms}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Bathrooms</span><span class="kv-value">${eolData.bathrooms}</span></div>
-      `;
+        // 1. Service Information
+        const revDetails = document.getElementById("eolRevDetails");
+        if (revDetails) {
+          revDetails.innerHTML = `
+            <div class="review-kv-row"><span class="kv-label">Property type</span><span class="kv-value">${eolData.propertyType}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Bedrooms</span><span class="kv-value">${eolData.bedrooms}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Bathrooms</span><span class="kv-value">${eolData.bathrooms}</span></div>
+          `;
+        }
 
-      // Review Price Breakdown
-      const extrasStr = eolData.selectedExtras.length > 0 
-        ? eolData.selectedExtras.map(e => `${e.name} (+$${e.price.toFixed(2)})`).join("<br>") 
-        : "None selected";
+        // 2. Date & Contact
+        const s = eolData.schedule;
+        const revContact = document.getElementById("eolRevContact");
+        if (revContact) {
+          revContact.innerHTML = `
+            <div class="review-kv-row"><span class="kv-label">Preferred date</span><span class="kv-value">${s.date}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Alternative date</span><span class="kv-value">${s.altDate}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Name</span><span class="kv-value">${s.fullName}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Email</span><span class="kv-value">${s.email}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Mobile</span><span class="kv-value">${s.phone}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Address</span><span class="kv-value">${s.street}, ${s.suburb} ${s.postcode}</span></div>
+            <div class="review-kv-row"><span class="kv-label">Access notes</span><span class="kv-value">${s.notes}</span></div>
+          `;
+        }
 
-      document.getElementById("eolRevPrice").innerHTML = `
-        <div class="review-kv-row">
-          <span class="kv-label">Base price</span>
-          <span class="kv-value">$${eolData.basePrice.toFixed(2)}</span>
-        </div>
-        <div class="review-kv-row">
-          <span class="kv-label">Selected extras</span>
-          <span class="kv-value">${extrasStr}</span>
-        </div>
-        <div class="review-kv-row">
-          <div class="kv-label-meta">
-            <span class="kv-label">Estimated total</span>
-            <small>(excluding GST)</small>
-          </div>
-          <span class="kv-value">$${eolData.totalPrice.toFixed(2)}</span>
-        </div>
-      `;
-
-      // Review Contact
-      const s = eolData.schedule;
-      document.getElementById("eolRevContact").innerHTML = `
-        <div class="review-kv-row"><span class="kv-label">Preferred date</span><span class="kv-value">${s.date}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Alternative date</span><span class="kv-value">${s.altDate}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Name</span><span class="kv-value">${s.fullName}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Email</span><span class="kv-value">${s.email}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Mobile</span><span class="kv-value">${s.phone}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Address</span><span class="kv-value">${s.street}, ${s.suburb} ${s.postcode}</span></div>
-        <div class="review-kv-row"><span class="kv-label">Access notes</span><span class="kv-value">${s.notes}</span></div>
-      `;
-
-      setStep(4);
-    }
-  });
+        setStep(3);
+      }
+    });
+  }
 
   // Review Edit Links
-  document.getElementById("btnBackToEolSchedule").addEventListener("click", () => setStep(3));
-  document.getElementById("btnEditEolProperty").addEventListener("click", () => setStep(1));
-  document.getElementById("btnEditEolInclusions").addEventListener("click", () => setStep(2));
-  document.getElementById("btnEditEolContact").addEventListener("click", () => setStep(3));
+  const btnBackSched = document.getElementById("btnBackToEolSchedule");
+  if (btnBackSched) btnBackSched.addEventListener("click", () => setStep(2));
+  const btnEditProp = document.getElementById("btnEditEolProperty");
+  if (btnEditProp) btnEditProp.addEventListener("click", () => setStep(1));
+  const btnEditContact = document.getElementById("btnEditEolContact");
+  if (btnEditContact) btnEditContact.addEventListener("click", () => setStep(2));
+  const btnEditInc = document.getElementById("btnEditEolInclusions");
+  if (btnEditInc) btnEditInc.addEventListener("click", () => setStep(1));
 
+  // Modal and Submission
   const modal = document.getElementById("eolSuccessModal");
   const submitBtn = document.getElementById("btnSubmitEol");
   if (submitBtn) {
@@ -285,10 +260,16 @@ document.addEventListener("DOMContentLoaded", () => {
           modal: modal,
           data: eolData
         });
-      } else {
+      } else if (modal) {
         modal.classList.add("active");
       }
     });
   }
-  document.getElementById("btnEolModalClose").addEventListener("click", () => window.location.href = "../../index.html");
+
+  const modalCloseBtn = document.getElementById("btnEolModalClose");
+  if (modalCloseBtn) {
+    modalCloseBtn.addEventListener("click", () => {
+      window.location.href = "../../index.html";
+    });
+  }
 });

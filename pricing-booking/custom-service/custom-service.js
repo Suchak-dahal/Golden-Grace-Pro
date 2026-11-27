@@ -1,8 +1,11 @@
 /* ==========================================================================
-   Golden Grace Services — Custom / Specialised Service Wizard
+   Golden Grace Services — Custom Service Wizard
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
+  const isCustomCleaning = (typeof window !== "undefined") && (window.location.pathname.includes("custom-cleaning") || document.title.includes("Custom Cleaning"));
+  const defaultServiceName = isCustomCleaning ? "Custom Cleaning" : "Custom Service";
+
   const customData = {
     requirements: "",
     schedule: {}
@@ -153,7 +156,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (stepNum === 2 && views.schedule) views.schedule.classList.add("active");
     if (stepNum === 3 && views.review) views.review.classList.add("active");
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+        const bookingRoot = document.querySelector(".stepper-bar")?.closest("section[id], .booking-section, main")
+      || (typeof views !== "undefined" && (views.property || Object.values(views)[0])?.closest("section[id], .booking-section, main"))
+      || document.querySelector(".stepper-bar")?.parentElement;
+    if (bookingRoot) {
+      const headerOffset = 95;
+      const y = bookingRoot.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - headerOffset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   // Stepper Back Navigation Click Handlers
@@ -252,7 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const revDetailsEl = document.getElementById("customRevDetails");
       if (revDetailsEl) {
         revDetailsEl.innerHTML = `
-          <div class="review-kv-row"><span class="kv-label">Service</span><span class="kv-value">Custom / Specialised Service</span></div>
+          <div class="review-kv-row"><span class="kv-label">Service</span><span class="kv-value">${defaultServiceName}</span></div>
           <div class="review-kv-row"><span class="kv-label">Customer requirements & scope</span><span class="kv-value" style="white-space: pre-wrap;">${customData.requirements}</span></div>
         `;
       }
@@ -303,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
     submitBtn.addEventListener("click", async () => {
       if (window.GG_BOOKING_ENGINE) {
         await window.GG_BOOKING_ENGINE.submitBooking({
-          serviceName: "Custom / Specialised Service",
+          serviceName: defaultServiceName,
           submitBtn: submitBtn,
           modal: modal,
           data: customData
@@ -327,9 +339,9 @@ document.addEventListener("DOMContentLoaded", () => {
   window.getCustomServiceData = function getCustomServiceData() {
     const requirements = (document.getElementById("custom_requirements")?.value || customData.requirements || "").trim();
     return {
-      serviceName: "Custom / Specialised Service",
+      serviceName: defaultServiceName,
       requirements: requirements,
-      summary: `Service: Custom / Specialised Service\nCustomer Requirements & Scope:\n${requirements}`
+      summary: `Service: ${defaultServiceName}\nCustomer Requirements & Scope:\n${requirements}`
     };
   };
 });

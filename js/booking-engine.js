@@ -25,7 +25,8 @@
     "pressure-cleaning": "Pressure Cleaning",
     "regular-cleaning": "Regular Cleaning",
     "window-cleaning": "Window Cleaning",
-    "custom-service": "Custom / Specialised Service"
+    "custom-service": "Custom Service",
+    "custom-cleaning": "Custom Cleaning"
   };
 
   /**
@@ -164,6 +165,9 @@
    */
   function extractEstimatedPrice(data, domRows) {
     if (data && typeof data === "object") {
+      if (data.isQuoteOnly || (data.source_page && (data.source_page.includes("commercial") || data.source_page.includes("end-of-lease") || data.source_page.includes("window-cleaning") || data.source_page.includes("deep-cleaning") || data.source_page.includes("gardening") || data.source_page.includes("regular-cleaning") || data.source_page.includes("pressure-cleaning") || data.source_page.includes("carpet-cleaning")))) {
+        return "Quote requested / Custom proposal to be provided";
+      }
       if (data.totalPrice !== undefined && data.totalPrice !== null && !isNaN(Number(data.totalPrice))) {
         return `$${Number(data.totalPrice).toFixed(2)} (ex. GST)`;
       }
@@ -309,8 +313,8 @@
         if (data.packageTitle) lines.push(`• Selected Package:        ${data.packageTitle}`);
         structuredAdded = true;
       }
-      // Custom / Specialised Service
-      else if (serviceName.includes("Custom") || serviceName.includes("Specialised") || data.requirements) {
+      // Custom Service
+      else if (serviceName.includes("Custom") || data.requirements) {
         lines.push("CUSTOMER REQUIREMENTS & SCOPE:");
         lines.push(data.requirements || "None provided");
         structuredAdded = true;
@@ -337,7 +341,9 @@
     lines.push("--------------------------------------------------");
     lines.push("PRICING ESTIMATE:");
     lines.push("--------------------------------------------------");
-    if (data && data.totalPrice !== undefined && data.totalPrice !== null && !isNaN(Number(data.totalPrice))) {
+    if (data && (data.isQuoteOnly || (data.source_page && (data.source_page.includes("commercial") || data.source_page.includes("end-of-lease") || data.source_page.includes("window-cleaning") || data.source_page.includes("deep-cleaning") || data.source_page.includes("gardening") || data.source_page.includes("regular-cleaning") || data.source_page.includes("pressure-cleaning") || data.source_page.includes("carpet-cleaning"))))) {
+      lines.push("• Pricing Status:          Quote requested / Custom proposal to be provided");
+    } else if (data && data.totalPrice !== undefined && data.totalPrice !== null && !isNaN(Number(data.totalPrice))) {
       if (data.basePrice !== undefined && data.basePrice !== null) {
         lines.push(`• Base Rate:               $${Number(data.basePrice).toFixed(2)}`);
       }
@@ -346,7 +352,7 @@
       lines.push("• Pricing Status:          Confirmed quote provided after workplace assessment");
     } else if (serviceName.includes("Pressure")) {
       lines.push("• Pricing Status:          Confirmed quote provided after inspection / review");
-    } else if (serviceName.includes("Custom") || serviceName.includes("Specialised")) {
+    } else if (serviceName.includes("Custom")) {
       lines.push("• Pricing Status:          Confirmed quote provided after reviewing requirements");
     } else {
       lines.push(`• Pricing Status:          ${extractEstimatedPrice(data, domRows)}`);
@@ -472,7 +478,7 @@
       timeZone: "Australia/Perth"
     });
 
-    const sourcePage = (root.location && root.location.pathname) ? root.location.pathname.split("/").filter(Boolean).slice(-2).join("/") : "booking";
+    const sourcePage = (localData && (localData.source_page || localData.sourcePage)) || ((root.location && root.location.pathname) ? root.location.pathname.split("/").filter(Boolean).slice(-2).join("/") : "booking");
 
     return {
       serviceName,
@@ -498,7 +504,7 @@
       booking_ref: bookingRef,
       service_details_html: serviceDetailsHtml,
       price_display: estimatedPrice || "To be confirmed after review",
-     // selected_extras: (localData && localData.extras) ? localData.extras : "None selected"
+      // selected_extras: (localData && localData.extras) ? localData.extras : "None selected"
     };
   }
 
@@ -535,7 +541,7 @@
       service_name: payload.serviceName,
       service_details: payload.serviceDetails,
       service_details_html: payload.service_details_html,
-     // selected_extras: payload.selected_extras || "None selected",
+      // selected_extras: payload.selected_extras || "None selected",
       to_name: payload.customerName,
       full_name: payload.customerName,
       customer_name: payload.customerName,
@@ -604,7 +610,11 @@
    * @param {Object} options.data - The submodule's internal state object (e.g. commData, dcData)
    */
   async function submitBooking(options) {
-    const { serviceName, submitBtn, modal, data } = options || {};
+    const { serviceName, submitBtn, modal, data, source_page, sourcePage } = options || {};
+    if (data && (source_page || sourcePage)) {
+      data.source_page = source_page || sourcePage;
+      data.sourcePage = source_page || sourcePage;
+    }
 
     if (!submitBtn) {
       console.error("[GG Booking Engine] submitBtn is required.");
@@ -637,7 +647,7 @@
         modal.classList.add("active");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
-        alert("Quote Request Received! Thank you for choosing Golden Grace Services. Our Perth team will be in touch within 24 hours.");
+        alert("Quote Request Received! Thank you for choosing Golden Grace Cleaning and Gardening Solutions. Our team has received your details and will contact you within 24 hours. For any urgent inquiries, please call us directly on +61 485 903 551 or email info@goldengrace.com.au.");
       }
     } catch (error) {
       console.error("[GG Booking Engine] Submission error:", error);
@@ -677,7 +687,7 @@
     const STREET_ADDR_REGEX = /^(?=.*[0-9])(?=.*[a-zA-Z]).{5,}$/;
     // Perth suburb regex: letters, spaces, hyphens, apostrophes, min 2 chars
     const SUBURB_REGEX = /^[a-zA-Z\s'-]{2,}$/;
-    // Full name regex: letters, spaces, hyphens, apostrophes
+    // Name regex: letters, spaces, hyphens, apostrophes
     const FULLNAME_REGEX = /^[a-zA-Z\s'-]+$/;
 
     /**
@@ -790,7 +800,7 @@
               input.value = updated;
               try {
                 input.setSelectionRange(start - 2, start - 2);
-              } catch (err) {}
+              } catch (err) { }
               clearError(input);
             }
           }
@@ -820,7 +830,7 @@
 
           try {
             input.setSelectionRange(newCursor, newCursor);
-          } catch (err) {}
+          } catch (err) { }
 
           clearError(input);
         });
@@ -1346,7 +1356,41 @@
         if (!firstInvalid && el) firstInvalid = el;
       }
 
-      // Lawn / Yard Size: Required selection (Small, Medium, Large, Acreage)
+      // Gardening Type: Commercial Gardening vs Residential Gardening
+      const typeCards = scope.querySelectorAll(".property-type-card[data-gardening-type]");
+      if (typeCards.length > 0) {
+        const selectedType = scope.querySelector(".property-type-card[data-gardening-type].selected");
+        if (!selectedType) {
+          markInvalid(typeCards[0], "Please choose a gardening type.");
+        } else {
+          clearError(typeCards[0]);
+        }
+      }
+
+      // Services Required: At least 1 service checked
+      const serviceCheckboxes = scope.querySelectorAll('input[name="gardeningServices"]');
+      if (serviceCheckboxes.length > 0) {
+        const checkedServices = scope.querySelectorAll('input[name="gardeningServices"]:checked');
+        const group = scope.querySelector("#gardeningServicesGrid") || serviceCheckboxes[0];
+        if (checkedServices.length === 0) {
+          markInvalid(group, "Please select at least one gardening service.");
+        } else {
+          clearError(group);
+        }
+      }
+
+      // Other Service: If checked, must have text
+      const otherCheckbox = scope.querySelector('input[name="gardeningServices"][value="Other"]');
+      const otherInput = scope.querySelector("#gardeningOtherInput");
+      if (otherCheckbox && otherCheckbox.checked && otherInput) {
+        if (!otherInput.value.trim()) {
+          markInvalid(otherInput, "Please specify your other gardening service.");
+        } else {
+          clearError(otherInput);
+        }
+      }
+
+      // Legacy fallback: Lawn / Yard Size
       const sizeCards = scope.querySelectorAll(".property-type-card[data-size]");
       if (sizeCards.length > 0) {
         const selectedSize = scope.querySelector(".property-type-card[data-size].selected");
@@ -1357,7 +1401,7 @@
         }
       }
 
-      // Service Frequency: Required selection
+      // Service Frequency: Required selection (if present in scope)
       const freqCards = scope.querySelectorAll(".property-type-card[data-freq]");
       if (freqCards.length > 0) {
         const selectedFreq = scope.querySelector(".property-type-card[data-freq].selected");
@@ -1445,7 +1489,7 @@
           if (typeof result.firstInvalid.focus === "function") {
             result.firstInvalid.focus({ preventScroll: true });
           }
-        } catch (err) {}
+        } catch (err) { }
       }
 
       return result;
@@ -1461,13 +1505,12 @@
     const STEP2_RULES = [
       {
         name: "fullName",
-        selector: '#fullName, #rcFullName, #dcFullName, #eolFullName, #ccFullName, #wcFullName, #pcFullName, #lgFullName, #customFullName, input[placeholder*="John Smith"]',
+        selector: '#fullName, #rcFullName, #dcFullName, #eolFullName, #ccFullName, #wcFullName, #pcFullName, #lgFullName, #customFullName, input[placeholder*="Enter your name"], input[placeholder*="John Smith"]',
         validate: (val) => {
-          if (!val) return "Please enter your first and last name.";
+          if (!val) return "Please enter your name.";
           const trimmed = val.trim();
-          const words = trimmed.split(/\s+/).filter(w => w.length > 0);
-          if (words.length < 2 || !FULLNAME_REGEX.test(trimmed)) {
-            return "Please enter your first and last name.";
+          if (trimmed.length < 2 || !FULLNAME_REGEX.test(trimmed)) {
+            return "Please enter your name.";
           }
           return null;
         }
@@ -1508,10 +1551,10 @@
       },
       {
         name: "suburb",
-        selector: '#suburb, #rcSuburb, #dcSuburb, #eolSuburb, #ccSuburb, #wcSuburb, #pcSuburb, #lgSuburb, #customSuburb, input[placeholder*="Perth CBD"], input[placeholder*="Perth, WA"]',
+        selector: '#suburb, #rcSuburb, #dcSuburb, #eolSuburb, #ccSuburb, #wcSuburb, #pcSuburb, #lgSuburb, #customSuburb, input[placeholder*="Perth CBD"], input[placeholder*="Perth, WA"], input[placeholder*="suburb"]',
         validate: (val) => {
           if (!val || val.trim().length < 2 || !SUBURB_REGEX.test(val.trim())) {
-            return "Please enter a valid Perth suburb.";
+            return "Please enter a valid suburb.";
           }
           return null;
         }
@@ -1626,7 +1669,7 @@
           if (typeof firstInvalid.focus === "function") {
             firstInvalid.focus({ preventScroll: true });
           }
-        } catch (err) {}
+        } catch (err) { }
       }
 
       return { isValid: allValid, firstInvalid };
@@ -1767,3 +1810,48 @@
 })(typeof window !== "undefined" ? window : this);
 
 
+
+// Header scroll and mobile menu integration for pricing-booking pages
+(function initHeaderScrollAndMenu() {
+  function handleScroll() {
+    const header = document.querySelector(".site-header");
+    const topbar = document.querySelector(".gg-topbar");
+    const isScrolled = window.scrollY > 40;
+    if (header) {
+      header.classList.toggle("is-scrolled", isScrolled);
+      header.classList.toggle("scrolled", isScrolled);
+    }
+    if (topbar) {
+      topbar.classList.toggle("is-scrolled", isScrolled);
+      topbar.classList.toggle("scrolled", isScrolled);
+    }
+    document.body.classList.toggle("has-scrolled", isScrolled);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      handleScroll();
+      window.addEventListener("scroll", handleScroll, { passive: true });
+    });
+  } else {
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+  }
+
+  const hamburger = document.querySelector(".hamburger");
+  const navLinks = document.querySelector(".nav-links");
+  if (hamburger && navLinks) {
+    // If main.js is present or menu is already bound, do not attach duplicate listener
+    if (document.querySelector('script[src*="main.js"]') || hamburger.dataset.menuBound === "true") {
+      return;
+    }
+    hamburger.dataset.menuBound = "true";
+    hamburger.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = navLinks.classList.toggle("is-open");
+      hamburger.classList.toggle("is-open", isOpen);
+      hamburger.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
+})();

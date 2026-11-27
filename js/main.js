@@ -109,13 +109,21 @@
     });
   }, 2500);
 
-  /* ---------------- Sticky header shrink/background ---------------- */
+  /* ---------------- Sticky/Fixed header shrink/background ---------------- */
   const header = document.querySelector(".site-header");
+  const topbar = document.querySelector(".gg-topbar");
   safe("sticky header", function () {
     const onScrollHeader = () => {
-      if (!header) return;
-      if (window.scrollY > 40) header.classList.add("is-scrolled");
-      else header.classList.remove("is-scrolled");
+      const isScrolled = window.scrollY > 40;
+      if (header) {
+        header.classList.toggle("is-scrolled", isScrolled);
+        header.classList.toggle("scrolled", isScrolled);
+      }
+      if (topbar) {
+        topbar.classList.toggle("is-scrolled", isScrolled);
+        topbar.classList.toggle("scrolled", isScrolled);
+      }
+      document.body.classList.toggle("has-scrolled", isScrolled);
     };
     onScrollHeader();
     window.addEventListener("scroll", onScrollHeader, { passive: true });
@@ -126,26 +134,51 @@
   const navLinks = document.querySelector(".nav-links");
   safe("mobile hamburger menu", function () {
     if (hamburger && navLinks) {
-      hamburger.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("is-open");
+      if (hamburger.dataset.menuBound === "true") return;
+      hamburger.dataset.menuBound = "true";
+
+      function setMenuState(open) {
+        const isOpen = typeof open === "boolean" ? open : !navLinks.classList.contains("is-open");
+        navLinks.classList.toggle("is-open", isOpen);
         hamburger.classList.toggle("is-open", isOpen);
         hamburger.setAttribute("aria-expanded", String(isOpen));
-        document.body.style.overflow = isOpen ? "hidden" : "";
+      }
+
+      hamburger.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        setMenuState();
       });
-      navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("is-open");
-          hamburger.classList.remove("is-open");
-          hamburger.setAttribute("aria-expanded", "false");
-          document.body.style.overflow = "";
+
+      // Auto-close when clicking any nav link (except dropdown toggles)
+      navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMenuState(false);
         });
       });
-      document.addEventListener("keydown", (e) => {
+
+      // Close when clicking outside header
+      document.addEventListener("click", function (e) {
+        if (navLinks.classList.contains("is-open")) {
+          const header = document.querySelector(".site-header");
+          if (header && !header.contains(e.target)) {
+            setMenuState(false);
+          }
+        }
+      });
+
+      // Auto-close on resize > 991px
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 991 && navLinks.classList.contains("is-open")) {
+          setMenuState(false);
+        }
+      });
+
+      // Close on Escape key
+      document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && navLinks.classList.contains("is-open")) {
-          navLinks.classList.remove("is-open");
-          hamburger.classList.remove("is-open");
+          setMenuState(false);
           hamburger.focus();
-          document.body.style.overflow = "";
         }
       });
     }
@@ -176,42 +209,42 @@
   /* ---------------- Animated counters ---------------- */
   const counters = document.querySelectorAll("[data-counter]");
   safe("animated counters", function () {
-  if (counters.length) {
-    const animateCounter = (el) => {
-      const target = parseFloat(el.getAttribute("data-counter"));
-      const suffix = el.getAttribute("data-suffix") || "";
-      const duration = 1800;
-      const start = performance.now();
-      const startVal = 0;
+    if (counters.length) {
+      const animateCounter = (el) => {
+        const target = parseFloat(el.getAttribute("data-counter"));
+        const suffix = el.getAttribute("data-suffix") || "";
+        const duration = 1800;
+        const start = performance.now();
+        const startVal = 0;
 
-      const tick = (now) => {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const value = Math.floor(startVal + (target - startVal) * eased);
-        el.textContent = value + suffix;
-        if (progress < 1) requestAnimationFrame(tick);
-        else el.textContent = target + suffix;
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = Math.floor(startVal + (target - startVal) * eased);
+          el.textContent = value + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+          else el.textContent = target + suffix;
+        };
+        requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
-    };
 
-    if ("IntersectionObserver" in window) {
-      const counterObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              animateCounter(entry.target);
-              counterObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.6 }
-      );
-      counters.forEach((c) => counterObserver.observe(c));
-    } else {
-      counters.forEach(animateCounter);
+      if ("IntersectionObserver" in window) {
+        const counterObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                counterObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.6 }
+        );
+        counters.forEach((c) => counterObserver.observe(c));
+      } else {
+        counters.forEach(animateCounter);
+      }
     }
-  }
   });
 
   /* ---------------- Hero load-in trigger ---------------- */
@@ -353,7 +386,7 @@
       location: String(formData.get("location") || "").trim(),
       additionalNotes: String(formData.get("notes") || "").trim(),
       submittedAt: new Date().toISOString(),
-      sourcePage: window.location.pathname.split("/").pop() || "index.html",
+      sourcePage: (window.location.pathname.replace(/\/$/, "").split("/").pop() || "home").replace(/\.html$/, ""),
       // Honeypot: real visitors never fill this hidden field in;
       // send-quote.php silently discards submissions where it's non-empty.
       honeypot: String(formData.get("website") || "").trim(),
@@ -615,10 +648,11 @@
 
   /* ---------------- Active nav link based on current page ---------------- */
   safe("active nav link", function () {
-    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    const rawEnd = window.location.pathname.replace(/\/$/, "").split("/").pop() || "";
+    const currentPage = rawEnd.replace(/\.html$/, "") || "/";
     document.querySelectorAll(".nav-links a[href]").forEach((link) => {
-      const href = link.getAttribute("href").split("#")[0];
-      if (href === currentPage || (href === "index.html" && currentPage === "")) {
+      const href = link.getAttribute("href").split("#")[0].replace(/\/$/, "").replace(/\.html$/, "") || "/";
+      if (href === currentPage || (href === "/" && (currentPage === "/" || currentPage === "home" || currentPage === "index"))) {
         link.classList.add("is-active");
       }
     });
@@ -641,8 +675,125 @@
           sessionStorage.removeItem("custom_booking_draft");
           localStorage.removeItem("custom_booking_draft");
           localStorage.removeItem("goldengrace_custom_service");
-        } catch (e) {}
+        } catch (e) { }
       });
     });
   });
+
+  /* ---------------- Navigation Services Dropdown & Accordions ---------------- */
+  safe("services dropdown and accordions", function () {
+    const dropdown = document.querySelector(".nav-dropdown");
+    const toggleTrigger = document.querySelector(".nav-dropdown-trigger");
+    const mobileBtn = document.querySelector(".mobile-dropdown-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    const hamburger = document.querySelector(".hamburger");
+    const accordions = document.querySelectorAll(".dropdown-item.has-accordion");
+
+    if (dropdown) {
+      function setMobileDropdownState(isOpen) {
+        dropdown.classList.toggle("is-open", isOpen);
+        dropdown.classList.toggle("open", isOpen);
+        dropdown.classList.toggle("active", isOpen);
+        const menu = dropdown.querySelector(".nav-dropdown-menu");
+        if (menu) {
+          menu.classList.toggle("is-open", isOpen);
+          menu.classList.toggle("open", isOpen);
+          menu.classList.toggle("active", isOpen);
+        }
+        if (mobileBtn) {
+          mobileBtn.setAttribute("aria-expanded", String(isOpen));
+        }
+      }
+
+      // Desktop (>= 992px): smooth mouseenter/mouseleave with 180ms debounce delay
+      let closeTimeout = null;
+      dropdown.addEventListener("mouseenter", function () {
+        if (window.innerWidth >= 992) {
+          if (closeTimeout) {
+            clearTimeout(closeTimeout);
+            closeTimeout = null;
+          }
+          dropdown.classList.add("is-hovered");
+        }
+      });
+      dropdown.addEventListener("mouseleave", function () {
+        if (window.innerWidth >= 992) {
+          if (closeTimeout) {
+            clearTimeout(closeTimeout);
+          }
+          closeTimeout = setTimeout(function () {
+            dropdown.classList.remove("is-hovered");
+            closeTimeout = null;
+          }, 180);
+        }
+      });
+
+      // 1. Mobile toggle chevron button click -> expand/collapse mobile dropdown card
+      if (mobileBtn) {
+        mobileBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const isOpen = !dropdown.classList.contains("is-open") && !dropdown.classList.contains("open") && !dropdown.classList.contains("active");
+          setMobileDropdownState(isOpen);
+        });
+      }
+
+      // 2. Services text link:
+      // On mobile (<= 991px), tapping "Services" navigates directly to services/
+      // and closes the mobile drawer so navigation is seamless!
+      if (toggleTrigger) {
+        toggleTrigger.addEventListener("click", function (e) {
+          if (window.innerWidth <= 991) {
+            // Allow natural link navigation to services/ (no e.preventDefault)
+            if (navLinks) navLinks.classList.remove("is-open");
+            if (hamburger) hamburger.classList.remove("is-open");
+            setMobileDropdownState(false);
+          }
+        });
+      }
+
+      // Close when clicking outside
+      document.addEventListener("click", function (e) {
+        if (!dropdown.contains(e.target)) {
+          setMobileDropdownState(false);
+        }
+      });
+
+      // Close on Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && (dropdown.classList.contains("is-open") || dropdown.classList.contains("open") || dropdown.classList.contains("active"))) {
+          setMobileDropdownState(false);
+          if (toggleTrigger) toggleTrigger.focus();
+        }
+      });
+
+      // Close mobile drawer when any link inside dropdown is clicked
+      dropdown.querySelectorAll("a.dropdown-link, a.dropdown-sublink").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMobileDropdownState(false);
+          if (mobileBtn) mobileBtn.setAttribute("aria-expanded", "false");
+          if (navLinks) navLinks.classList.remove("is-open");
+          if (hamburger) hamburger.classList.remove("is-open");
+        });
+      });
+    }
+
+    // Inline Accordions inside dropdown (mobile drawer: clicking accordion category toggles its sublist)
+    accordions.forEach(function (acc) {
+      const btn = acc.querySelector(".dropdown-accordion-toggle");
+      if (btn) {
+        btn.addEventListener("click", function (e) {
+          if (window.innerWidth <= 991) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = acc.classList.toggle("is-open");
+            btn.setAttribute("aria-expanded", String(isOpen));
+          } else {
+            e.preventDefault();
+          }
+        });
+      }
+    });
+  });
+
 })();

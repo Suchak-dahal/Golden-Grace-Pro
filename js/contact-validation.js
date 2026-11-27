@@ -6,7 +6,7 @@
    before advancing to Step 3 (Review).
    
    Rules:
-   - Full Name: At least 2 words (letters, spaces, hyphens, apostrophes only)
+   - Name: At least 2 characters (letters, spaces, hyphens, apostrophes only)
    - Email: RFC 5322 regex (/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
    - Mobile: Strict AU format (/^(\+?61|0)4\d{8}$/ after stripping spaces/hyphens/parens)
    - Address: Minimum 5 characters street address
@@ -181,12 +181,13 @@
   const CONTACT_FIELD_RULES = [
     {
       name: "fullName",
-      selector: '#fullName, #full_name, #ccFullName, #dcFullName, #eolFullName, #lgFullName, #pcFullName, #rcFullName, #wcFullName, #customFullName, input[placeholder*="John Smith"]',
+      selector: '#fullName, #full_name, #ccFullName, #dcFullName, #eolFullName, #lgFullName, #pcFullName, #rcFullName, #wcFullName, #customFullName, input[placeholder*="Enter your name"], input[placeholder*="John Smith"]',
       validate: (val) => {
-        if (!val) return "Please enter your first and last name.";
-        if (!/^[A-Za-z\s'-]+$/.test(val)) return "Please enter your first and last name.";
-        const words = val.split(/\s+/).filter((w) => w.length > 0 && /[A-Za-z]/.test(w));
-        if (words.length < 2) return "Please enter your first and last name.";
+        if (!val) return "Please enter your name.";
+        const trimmed = (val || "").trim();
+        if (trimmed.length < 2 || !/^[A-Za-z\s'-]+$/.test(trimmed)) {
+          return "Please enter your name.";
+        }
         return null;
       }
     },

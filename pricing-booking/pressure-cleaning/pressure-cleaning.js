@@ -60,7 +60,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (stepNum === 2) views.schedule.classList.add("active");
     if (stepNum === 3) views.review.classList.add("active");
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+        const bookingRoot = document.querySelector(".stepper-bar")?.closest("section[id], .booking-section, main")
+      || (typeof views !== "undefined" && (views.property || Object.values(views)[0])?.closest("section[id], .booking-section, main"))
+      || document.querySelector(".stepper-bar")?.parentElement;
+    if (bookingRoot) {
+      const headerOffset = 95;
+      const y = bookingRoot.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - headerOffset;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   // Stepper Back Navigation Click Handlers
@@ -186,7 +195,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Step 3: Review Edit Handlers
   document.getElementById("btnBackToPcSchedule").addEventListener("click", () => setStep(2));
   document.getElementById("btnEditPcDetails").addEventListener("click", () => setStep(1));
-  document.getElementById("btnEditPcPrice").addEventListener("click", () => setStep(1));
+  const editPcPriceBtn = document.getElementById("btnEditPcPrice");
+  if (editPcPriceBtn) editPcPriceBtn.addEventListener("click", () => setStep(1));
   document.getElementById("btnEditPcContact").addEventListener("click", () => setStep(2));
 
   const modal = document.getElementById("pcSuccessModal");

@@ -2,6 +2,44 @@
 RewriteEngine On
 RewriteBase /
 
+# 301 Redirects from legacy root service URLs to new organized structure
+RewriteRule ^services\.html$ /services/index.html [R=301,L]
+RewriteRule ^commercial-cleaning(\.html)?$ /services/cleaning/commercial-cleaning.html [R=301,L]
+RewriteRule ^residential-cleaning(\.html)?$ /services/cleaning/residential-cleaning.html [R=301,L]
+RewriteRule ^periodical-cleaning(\.html)?$ /services/cleaning/periodical-cleaning.html [R=301,L]
+RewriteRule ^end-of-lease-vacate-cleaning(\.html)?$ /services/cleaning/end-of-lease-vacate-cleaning.html [R=301,L]
+RewriteRule ^deep-cleaning(\.html)?$ /services/cleaning/deep-cleaning.html [R=301,L]
+RewriteRule ^regular-cleaning(\.html)?$ /services/cleaning/regular-cleaning.html [R=301,L]
+RewriteRule ^window-cleaning(\.html)?$ /services/cleaning/window-cleaning.html [R=301,L]
+RewriteRule ^pressure-cleaning(\.html)?$ /services/cleaning/pressure-cleaning.html [R=301,L]
+RewriteRule ^carpet-cleaning(\.html)?$ /services/cleaning/carpet-cleaning.html [R=301,L]
+RewriteRule ^gardening-services(\.html)?$ /services/gardening/gardening-services.html [R=301,L]
+RewriteRule ^commercial-gardening(\.html)?$ /services/gardening/commercial-gardening.html [R=301,L]
+RewriteRule ^residential-gardening(\.html)?$ /services/gardening/residential-gardening.html [R=301,L]
+
+# Legacy /services/... aliases redirecting to new categorized paths
+RewriteRule ^services/commercial-cleaning/?$ /services/cleaning/commercial-cleaning.html [R=301,L]
+RewriteRule ^services/office-cleaning/?$ /services/cleaning/commercial-cleaning.html [R=301,L]
+RewriteRule ^services/residential-cleaning/?$ /services/cleaning/residential-cleaning.html [R=301,L]
+RewriteRule ^services/house-cleaning/?$ /services/cleaning/residential-cleaning.html [R=301,L]
+RewriteRule ^services/periodical-cleaning/?$ /services/cleaning/periodical-cleaning.html [R=301,L]
+RewriteRule ^services/end-of-lease-vacate-cleaning/?$ /services/cleaning/end-of-lease-vacate-cleaning.html [R=301,L]
+RewriteRule ^services/deep-cleaning/?$ /services/cleaning/deep-cleaning.html [R=301,L]
+RewriteRule ^services/regular-cleaning/?$ /services/cleaning/regular-cleaning.html [R=301,L]
+RewriteRule ^services/window-cleaning/?$ /services/cleaning/window-cleaning.html [R=301,L]
+RewriteRule ^services/pressure-cleaning/?$ /services/cleaning/pressure-cleaning.html [R=301,L]
+RewriteRule ^services/carpet-cleaning/?$ /services/cleaning/carpet-cleaning.html [R=301,L]
+RewriteRule ^services/gardening/?$ /services/gardening/gardening-services.html [R=301,L]
+RewriteRule ^services/commercial-gardening/?$ /services/gardening/commercial-gardening.html [R=301,L]
+RewriteRule ^services/residential-gardening/?$ /services/gardening/residential-gardening.html [R=301,L]
+
+# Clean URL rewrites for new organized service structure
+RewriteRule ^services/?$ services/index.html [L]
+RewriteRule ^our-project/?$ our-project/index.html [L]
+RewriteRule ^pricing-booking/?$ pricing-booking/index.html [L]
+RewriteRule ^services/cleaning/([a-zA-Z0-9_-]+)/?$ services/cleaning/$1.html [L]
+RewriteRule ^services/gardening/([a-zA-Z0-9_-]+)/?$ services/gardening/$1.html [L]
+
 # Resolve extensionless URLs to .html files cleanly (e.g. /privacy-policy -> /privacy-policy.html)
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
