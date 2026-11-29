@@ -318,8 +318,8 @@ document.addEventListener("DOMContentLoaded", () => {
           modal: modal,
           data: lgData
         });
-      } else if (modal) {
-        modal.classList.add("active");
+      } else {
+        alert("The booking service is temporarily unavailable. Please try again shortly or contact Golden Grace directly.");
       }
     });
   }
@@ -327,7 +327,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalClose = document.getElementById("btnLgModalClose");
   if (modalClose) {
     modalClose.addEventListener("click", () => {
-      window.location.href = "../../index.html";
+      window.location.href = "/";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 });

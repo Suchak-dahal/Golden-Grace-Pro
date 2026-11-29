@@ -453,6 +453,8 @@
       "lgDate", "pcDate", "rcDate", "wcDate", "customDate",
       "bk-date", "c-date"
     ]) || (localData && localData.schedule && (localData.schedule.prefDate || localData.schedule.date)) || "To be arranged";
+    const preferredTime = getFirstValue(["serviceTime", "preferredTime", "ccTime", "dcTime", "eolTime", "lgTime", "pcTime", "rcTime", "wcTime", "customTime"]) || (localData && localData.schedule && (localData.schedule.preferredTime || localData.schedule.time)) || "";
+    const propertyDetails = domRows.filter((row) => row.section !== "Date & Contact" && !/price|total/i.test(row.label)).map((row) => `${row.label}: ${row.value}`).join("; ") || (localData && [localData.propertyType, localData.bedrooms && `${localData.bedrooms} bedrooms`, localData.bathrooms && `${localData.bathrooms} bathrooms`].filter(Boolean).join(", ")) || "Service details provided";
 
     // Alternative Date
     const alternativeDate = getFirstValue([
@@ -490,6 +492,8 @@
       customerPostcode: postcode,
       customerAddress,
       preferredDate,
+      preferredTime,
+      propertyDetails,
       alternativeDate: alternativeDate !== "None" ? alternativeDate : "None provided",
       //preferredTime: "Flexible / Any time",
       accessNotes,
@@ -641,13 +645,14 @@
       await dispatchDualEmails(payload);
 
       // Success UI state
+      submitBtn.classList.remove("is-loading");
       submitBtn.innerHTML = `<span>Quote Request Sent! ✓</span>`;
 
       if (modal) {
         modal.classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        root.scrollTo({ top: 0, behavior: "smooth" });
       } else {
-        alert("Quote Request Received! Thank you for choosing Golden Grace Cleaning and Gardening Solutions. Our team has received your details and will contact you within 24 hours. For any urgent inquiries, please call us directly on +61 485 903 551 or email info@goldengrace.com.au.");
+        alert("Your request was sent successfully. Golden Grace will contact you shortly.");
       }
     } catch (error) {
       console.error("[GG Booking Engine] Submission error:", error);

@@ -651,8 +651,9 @@
     const rawEnd = window.location.pathname.replace(/\/$/, "").split("/").pop() || "";
     const currentPage = rawEnd.replace(/\.html$/, "") || "/";
     document.querySelectorAll(".nav-links a[href]").forEach((link) => {
-      const href = link.getAttribute("href").split("#")[0].replace(/\/$/, "").replace(/\.html$/, "") || "/";
-      if (href === currentPage || (href === "/" && (currentPage === "/" || currentPage === "home" || currentPage === "index"))) {
+      const linkHref = link.getAttribute("href").split("#")[0].replace(/\/$/, "");
+      const linkEnd = linkHref.split("/").pop() || "/";
+      if (linkEnd === currentPage || (linkEnd === "/" && (currentPage === "/" || currentPage === "home" || currentPage === "index"))) {
         link.classList.add("is-active");
       }
     });

@@ -1,47 +1,102 @@
-# Apache mod_rewrite for Golden Grace Solutions
+# ==============================================================================
+# Golden Grace Cleaning and Gardening Solutions — Apache / LiteSpeed .htaccess
+# Clean extensionless trailing-slash directory URLs, HTTPS & www canonicalization
+# ==============================================================================
+
 RewriteEngine On
 RewriteBase /
+DirectoryIndex index.html
 
-# 301 Redirects from legacy root service URLs to new organized structure
-RewriteRule ^services\.html$ /services/index.html [R=301,L]
-RewriteRule ^commercial-cleaning(\.html)?$ /services/cleaning/commercial-cleaning.html [R=301,L]
-RewriteRule ^residential-cleaning(\.html)?$ /services/cleaning/residential-cleaning.html [R=301,L]
-RewriteRule ^periodical-cleaning(\.html)?$ /services/cleaning/periodical-cleaning.html [R=301,L]
-RewriteRule ^end-of-lease-vacate-cleaning(\.html)?$ /services/cleaning/end-of-lease-vacate-cleaning.html [R=301,L]
-RewriteRule ^deep-cleaning(\.html)?$ /services/cleaning/deep-cleaning.html [R=301,L]
-RewriteRule ^regular-cleaning(\.html)?$ /services/cleaning/regular-cleaning.html [R=301,L]
-RewriteRule ^window-cleaning(\.html)?$ /services/cleaning/window-cleaning.html [R=301,L]
-RewriteRule ^pressure-cleaning(\.html)?$ /services/cleaning/pressure-cleaning.html [R=301,L]
-RewriteRule ^carpet-cleaning(\.html)?$ /services/cleaning/carpet-cleaning.html [R=301,L]
-RewriteRule ^gardening-services(\.html)?$ /services/gardening/gardening-services.html [R=301,L]
-RewriteRule ^commercial-gardening(\.html)?$ /services/gardening/commercial-gardening.html [R=301,L]
-RewriteRule ^residential-gardening(\.html)?$ /services/gardening/residential-gardening.html [R=301,L]
+# ------------------------------------------------------------------------------
+# 1. CANONICAL HOST & PROTOCOL (Force HTTPS and www.goldengrace.com.au)
+# ------------------------------------------------------------------------------
+# Redirect non-www to www on goldengrace.com.au
+RewriteCond %{HTTP_HOST} ^goldengrace\.com\.au$ [NC]
+RewriteRule ^(.*)$ https://www.goldengrace.com.au/$1 [R=301,L]
 
-# Legacy /services/... aliases redirecting to new categorized paths
-RewriteRule ^services/commercial-cleaning/?$ /services/cleaning/commercial-cleaning.html [R=301,L]
-RewriteRule ^services/office-cleaning/?$ /services/cleaning/commercial-cleaning.html [R=301,L]
-RewriteRule ^services/residential-cleaning/?$ /services/cleaning/residential-cleaning.html [R=301,L]
-RewriteRule ^services/house-cleaning/?$ /services/cleaning/residential-cleaning.html [R=301,L]
-RewriteRule ^services/periodical-cleaning/?$ /services/cleaning/periodical-cleaning.html [R=301,L]
-RewriteRule ^services/end-of-lease-vacate-cleaning/?$ /services/cleaning/end-of-lease-vacate-cleaning.html [R=301,L]
-RewriteRule ^services/deep-cleaning/?$ /services/cleaning/deep-cleaning.html [R=301,L]
-RewriteRule ^services/regular-cleaning/?$ /services/cleaning/regular-cleaning.html [R=301,L]
-RewriteRule ^services/window-cleaning/?$ /services/cleaning/window-cleaning.html [R=301,L]
-RewriteRule ^services/pressure-cleaning/?$ /services/cleaning/pressure-cleaning.html [R=301,L]
-RewriteRule ^services/carpet-cleaning/?$ /services/cleaning/carpet-cleaning.html [R=301,L]
-RewriteRule ^services/gardening/?$ /services/gardening/gardening-services.html [R=301,L]
-RewriteRule ^services/commercial-gardening/?$ /services/gardening/commercial-gardening.html [R=301,L]
-RewriteRule ^services/residential-gardening/?$ /services/gardening/residential-gardening.html [R=301,L]
+# Redirect plain HTTP to HTTPS on www.goldengrace.com.au
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^www\.goldengrace\.com\.au$ [NC]
+RewriteRule ^(.*)$ https://www.goldengrace.com.au/$1 [R=301,L]
 
-# Clean URL rewrites for new organized service structure
-RewriteRule ^services/?$ services/index.html [L]
-RewriteRule ^our-project/?$ our-project/index.html [L]
-RewriteRule ^pricing-booking/?$ pricing-booking/index.html [L]
-RewriteRule ^services/cleaning/([a-zA-Z0-9_-]+)/?$ services/cleaning/$1.html [L]
-RewriteRule ^services/gardening/([a-zA-Z0-9_-]+)/?$ services/gardening/$1.html [L]
+# ------------------------------------------------------------------------------
+# 2. LEGACY SERVICE URL 301 REDIRECTS (Trailing Slash Destinations)
+# ------------------------------------------------------------------------------
+# Unify all legacy booking / quote requests to /pricing-booking/
+RewriteRule ^booking(?:\.html|/)?$ https://www.goldengrace.com.au/pricing-booking/ [R=301,L]
 
-# Resolve extensionless URLs to .html files cleanly (e.g. /privacy-policy -> /privacy-policy.html)
+# Legacy root service URLs
+RewriteRule ^services\.html$ https://www.goldengrace.com.au/services/ [R=301,L]
+RewriteRule ^commercial-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/commercial-cleaning/ [R=301,L]
+RewriteRule ^residential-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/residential-cleaning/ [R=301,L]
+RewriteRule ^periodical-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/periodical-cleaning/ [R=301,L]
+RewriteRule ^end-of-lease-vacate-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/end-of-lease-vacate-cleaning/ [R=301,L]
+RewriteRule ^deep-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/deep-cleaning/ [R=301,L]
+RewriteRule ^regular-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/regular-cleaning/ [R=301,L]
+RewriteRule ^window-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/window-cleaning/ [R=301,L]
+RewriteRule ^pressure-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/pressure-cleaning/ [R=301,L]
+RewriteRule ^carpet-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/carpet-cleaning/ [R=301,L]
+RewriteRule ^gardening-services(?:\.html|/)?$ https://www.goldengrace.com.au/services/gardening/gardening-services/ [R=301,L]
+RewriteRule ^commercial-gardening(?:\.html|/)?$ https://www.goldengrace.com.au/services/gardening/commercial-gardening/ [R=301,L]
+RewriteRule ^residential-gardening(?:\.html|/)?$ https://www.goldengrace.com.au/services/gardening/residential-gardening/ [R=301,L]
+
+# Legacy unnested /services/... URLs
+RewriteRule ^services/commercial-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/commercial-cleaning/ [R=301,L]
+RewriteRule ^services/office-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/commercial-cleaning/ [R=301,L]
+RewriteRule ^services/residential-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/residential-cleaning/ [R=301,L]
+RewriteRule ^services/house-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/residential-cleaning/ [R=301,L]
+RewriteRule ^services/periodical-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/periodical-cleaning/ [R=301,L]
+RewriteRule ^services/end-of-lease-vacate-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/end-of-lease-vacate-cleaning/ [R=301,L]
+RewriteRule ^services/deep-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/deep-cleaning/ [R=301,L]
+RewriteRule ^services/regular-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/regular-cleaning/ [R=301,L]
+RewriteRule ^services/window-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/window-cleaning/ [R=301,L]
+RewriteRule ^services/pressure-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/pressure-cleaning/ [R=301,L]
+RewriteRule ^services/carpet-cleaning(?:\.html|/)?$ https://www.goldengrace.com.au/services/cleaning/carpet-cleaning/ [R=301,L]
+RewriteRule ^services/gardening/?$ https://www.goldengrace.com.au/services/gardening/gardening-services/ [R=301,L]
+RewriteRule ^services/commercial-gardening(?:\.html|/)?$ https://www.goldengrace.com.au/services/gardening/commercial-gardening/ [R=301,L]
+RewriteRule ^services/residential-gardening(?:\.html|/)?$ https://www.goldengrace.com.au/services/gardening/residential-gardening/ [R=301,L]
+
+# ------------------------------------------------------------------------------
+# 3. 301 REDIRECT .html AND index.html TO CLEAN TRAILING-SLASH DIRECTORY URLS
+# ------------------------------------------------------------------------------
+# Subdirectory index.html requests (e.g. /services/index.html -> /services/)
+RewriteCond %{THE_REQUEST} \s/+(.*?/)index\.html[?\s] [NC]
+RewriteRule ^ https://www.goldengrace.com.au/%1 [R=301,L]
+
+# Root index.html request (/index.html -> /)
+RewriteCond %{THE_REQUEST} \s/+index\.html[?\s] [NC]
+RewriteRule ^ https://www.goldengrace.com.au/ [R=301,L]
+
+# Any remaining .html request (e.g. /cleaning.html -> /cleaning/)
+RewriteCond %{THE_REQUEST} \s/+(.*?)\.html[?\s] [NC]
+RewriteRule ^ https://www.goldengrace.com.au/%1/ [R=301,L]
+
+# ------------------------------------------------------------------------------
+# 4. ENFORCE TRAILING SLASH ON EXTENSIONLESS URLS
+# ------------------------------------------------------------------------------
+# Add trailing slash if request is not an actual file and does not end in a slash
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{REQUEST_URI} !(^|/)\.[^/]+$
+RewriteRule ^(.*)$ https://www.goldengrace.com.au/$1/ [R=301,L]
+
+# ------------------------------------------------------------------------------
+# 5. INTERNAL REWRITES (Serve content silently without changing browser URL)
+# ------------------------------------------------------------------------------
+# 5a. If a real directory has index.html, serve it
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.*)/$ $1/index.html [L]
+
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(.*)/$ $1/index.html [L]
+
+# 5b. If matching root or nested .html file exists, serve it
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.*)/$ $1.html [L]
+
+# 5c. Fallback for extensionless requests without slash if not redirected
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.*)$ $1.html [L]

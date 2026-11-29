@@ -161,9 +161,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Step 2: Continue to Review
-  const btnCcToReview = document.getElementById("btnCcToReview");
-  if (btnCcToReview) {
-    btnCcToReview.addEventListener("click", () => {
+  const ccScheduleForm = document.getElementById("ccScheduleForm");
+  if (ccScheduleForm) {
+    ccScheduleForm.addEventListener("submit", (event) => {
+      event.preventDefault();
       let valid = true;
 
       // Contact & Schedule Validation
@@ -255,7 +256,7 @@ document.addEventListener("DOMContentLoaded", () => {
           data: ccData
         });
       } else {
-        if (modal) modal.classList.add("active");
+        alert("The booking service is temporarily unavailable. Please try again shortly or contact Golden Grace directly.");
       }
     });
   }
@@ -263,7 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalClose = document.getElementById("btnCcModalClose");
   if (modalClose) {
     modalClose.addEventListener("click", () => {
-      if (modal) modal.classList.remove("active");
+      window.location.href = "/";
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }

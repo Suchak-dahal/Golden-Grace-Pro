@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Clear abandoned drafts if user navigates away via header links or Step 1 Back link
-  document.querySelectorAll('a[href*="index.html"], a.btn-nav-book, .btn-nav-book, .brand, .nav-item').forEach(link => {
+  document.querySelectorAll('a[href="/"], a[href*="index.html"], a.btn-nav-book, .btn-nav-book, .brand, .nav-item').forEach(link => {
     link.addEventListener("click", () => {
       sessionStorage.removeItem("goldengrace_custom_service");
       sessionStorage.removeItem("goldengrace_custom_back_from_step2");
@@ -320,8 +320,8 @@ document.addEventListener("DOMContentLoaded", () => {
           modal: modal,
           data: customData
         });
-      } else if (modal) {
-        modal.classList.add("active");
+      } else {
+        alert("The booking service is temporarily unavailable. Please try again shortly or contact Golden Grace directly.");
       }
     });
   }
@@ -331,7 +331,8 @@ document.addEventListener("DOMContentLoaded", () => {
     modalCloseBtn.addEventListener("click", () => {
       sessionStorage.removeItem("goldengrace_custom_service");
       sessionStorage.removeItem("goldengrace_custom_back_from_step2");
-      window.location.href = "../../index.html";
+      window.location.href = "/";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 

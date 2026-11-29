@@ -258,12 +258,15 @@ document.addEventListener("DOMContentLoaded", () => {
           data: ccData
         });
       } else {
-        if (modal) modal.classList.add("active");
+        alert("The booking service is temporarily unavailable. Please try again shortly or contact Golden Grace directly.");
       }
     });
   }
   const modalClose = document.getElementById("btnCcModalClose");
   if (modalClose) {
-    modalClose.addEventListener("click", () => window.location.href = "../../index.html");
+    modalClose.addEventListener("click", () => {
+      window.location.href = "/";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   }
 });

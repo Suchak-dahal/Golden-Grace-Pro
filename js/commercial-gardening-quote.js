@@ -278,6 +278,7 @@ document.addEventListener("DOMContentLoaded", function () {
     submitBtn.addEventListener("click", async () => {
       submitBtn.disabled = true;
       const originalText = submitBtn.innerHTML;
+      let submissionSucceeded = false;
       submitBtn.innerHTML = 'Sending Quote Request...';
 
       try {
@@ -288,6 +289,7 @@ document.addEventListener("DOMContentLoaded", function () {
             modal: modal,
             data: commData
           });
+          submissionSucceeded = Boolean(modal && modal.classList.contains("active"));
         } else {
           // Direct fallback EmailJS submission
           const cfg = window.GG_EMAIL_CONFIG || {};
@@ -318,16 +320,19 @@ Alt Date: ${s.altDate}
             service: "Commercial Gardening",
             date: s.prefDate,
             notes: summaryNotes,
-            source_page: "commercial-cleaning.html",
+            source_page: "commercial-gardening",
             submitted_at: new Date().toLocaleString()
           };
 
           if (window.emailjs && typeof window.emailjs.send === "function") {
             await window.emailjs.send(serviceId, adminTpl, templateParams);
+          } else {
+            throw new Error("Email service is unavailable.");
           }
 
           if (modal) {
             modal.classList.add("active");
+            submissionSucceeded = true;
           } else if (window.Swal) {
             window.Swal.fire({
               icon: "success",
@@ -335,20 +340,32 @@ Alt Date: ${s.altDate}
               html: 'Thank you for choosing Golden Grace Cleaning and Gardening Solutions. Our team has received your details and will contact you within 24 hours. For any urgent inquiries, please call us directly on <a href="tel:+61485903551" style="white-space: nowrap;">+61 485 903 551</a> or email <a href="mailto:info@goldengrace.com.au">info@goldengrace.com.au</a>.',
               confirmButtonColor: "#0F3323"
             });
+            submissionSucceeded = true;
           } else {
             alert("Thank you! Your quote request has been received.");
+            submissionSucceeded = true;
           }
         }
       } catch (err) {
         console.error("[commercial-quote.js] Submission error:", err);
-        if (modal) {
-          modal.classList.add("active");
+        if (window.Swal) {
+          window.Swal.fire({
+            icon: "error",
+            title: "Submission failed",
+            text: "Your request could not be sent. Please try again or contact Golden Grace directly.",
+            confirmButtonColor: "#0F3323"
+          });
         } else {
-          alert("Quote request submitted! We will be in touch shortly.");
+          alert("Your request could not be sent. Please try again or contact Golden Grace directly.");
         }
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
+        if (submissionSucceeded) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = "Quote Request Sent! ✓";
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }
       }
     });
   }
@@ -356,8 +373,8 @@ Alt Date: ${s.altDate}
   const btnModalClose = document.getElementById("btnCommModalClose");
   if (btnModalClose) {
     btnModalClose.addEventListener("click", () => {
-      if (modal) modal.classList.remove("active");
-      window.location.href = "index.html";
+      window.location.href = "/";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 });
