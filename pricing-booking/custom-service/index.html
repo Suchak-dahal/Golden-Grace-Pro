@@ -16,6 +16,7 @@
   <link rel="apple-touch-icon" href="/Photo/Logo.jpeg">
   <link rel="stylesheet" href="/css/style.css?v=10">
   <link rel="stylesheet" href="/css/booking.css?v=10">
+  <link rel="stylesheet" href="/css/booking-promo.css">
   <link rel="canonical" href="https://www.goldengrace.com.au/pricing-booking/custom-service/">
 </head>
 <body>
@@ -370,6 +371,16 @@
           <p>By submitting, you are sending a quote request. Golden Grace Cleaning and Gardening Solutions will review your requirements and contact you with the next steps.</p>
         </div>
 
+        <div class="gg-booking-promo-wrap" aria-label="Apply a promotional code">
+          <p class="gg-booking-promo-label">Have a promotional code?</p>
+          <button class="gg-promo-nudge-btn" id="gg-promo-nudge-btn" type="button" hidden></button>
+          <div class="gg-booking-promo-field">
+            <label class="sr-only" for="gg-booking-promo-input">Promotion code</label>
+            <input id="gg-booking-promo-input" type="text" placeholder="Enter promo code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button id="gg-apply-promo-btn" type="button">Apply</button>
+          </div>
+          <div class="gg-promo-applied-status" id="gg-promo-applied-status" role="status" aria-live="polite" hidden></div>
+        </div>
         <div class="panel-nav-footer">
           <button type="button" id="btnCustomBackToSchedule" class="btn-nav-back">← Back</button>
           <button type="button" id="btnSubmitCustom" class="btn-submit-quote">Submit Quote Request <span>✓</span></button>
@@ -390,6 +401,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="/js/email-config.js"></script>
+  <script src="/js/booking-promo.js"></script>
   <script src="/js/booking-engine.js"></script>
   <script src="/js/contact-validation.js"></script>
   <script src="/pricing-booking/custom-service/custom-service.js"></script>

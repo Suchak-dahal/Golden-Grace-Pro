@@ -1,8 +1,9 @@
 Golden Grace URL receipt flow archive
 ====================================
 
-This folder preserves the URL based booking receipt feature removed from the
-active booking workflow.
+This folder preserves the original URL based booking receipt feature. The flow
+has been re-enabled in js/booking-engine.js, with a matching fallback for
+generic quote forms in js/main.js.
 
 Files
 -----
@@ -15,15 +16,11 @@ url-receipt-redirect.js
   The former post-EmailJS redirect snippet that added receipt fields to the
   current page URL.
 
-To re-enable in the future
---------------------------
-1. In js/booking-engine.js, restore the renderer and its DOMContentLoaded
-   registration from url-receipt-renderer.js near the top of the booking
-   engine.
-2. In submitBooking(), after await dispatchDualEmails(payload) succeeds,
-   restore the snippet from url-receipt-redirect.js instead of opening the
-   success modal.
-3. Keep the EmailJS dispatch before any redirect or success display so the
-   page never reports success before the email request resolves.
+Current implementation
+----------------------
+The active booking engine renders the receipt when gg_booking_success=1 is
+present and redirects only after dispatchDualEmails(payload) resolves. The
+generic main.js quote form path uses the same receipt URL and rendering layout.
+Both show only request details and omit pricing rows.
 
-The active workflow does not load or reference files in this archive.
+The archived snippets remain available as the original reference implementation.

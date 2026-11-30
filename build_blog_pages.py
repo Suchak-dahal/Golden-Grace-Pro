@@ -206,10 +206,8 @@ BLOG_INDEX_SCRIPTS = '''
   (function(){
     var container = document.getElementById(\'blog-list-container\');
     if(!container || !window.GOLDEN_GRACE_BLOG_POSTS) return;
-    var isProd = location.hostname.indexOf(\'goldengrace.com.au\') !== -1;
-
     GOLDEN_GRACE_BLOG_POSTS.forEach(function(post){
-      var link = isProd ? (\'/\' + post.slug + \'/\') : (\'post.html?slug=\' + post.slug);
+      var link = \'/\' + post.slug + \'/\';
       var card = document.createElement(\'div\');
       card.className = \'blog-card\';
       card.innerHTML =
@@ -498,8 +496,11 @@ window.GOLDEN_GRACE_BLOG_POSTS = [
 ];
 '''
 
-with open('js/blog-posts.js', 'w', encoding='utf-8') as f:
-    f.write(blog_posts_js)
-print('js/blog-posts.js updated with HomeCleaning.jpg image')
+if not os.path.exists('js/blog-posts.js'):
+    with open('js/blog-posts.js', 'w', encoding='utf-8') as f:
+        f.write(blog_posts_js)
+    print('js/blog-posts.js initialized with the starter article')
+else:
+    print('js/blog-posts.js preserved so existing article data is not overwritten')
 
 print('\\nAll done!')

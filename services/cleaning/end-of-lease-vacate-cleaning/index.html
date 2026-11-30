@@ -34,6 +34,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css?v=10">
   <link rel="stylesheet" href="/css/booking.css?v=10">
+<link rel="stylesheet" href="/css/booking-promo.css?v=1">
   <link rel="stylesheet" href="/css/end-of-lease.css?v=10">
 
   <!-- Structured Data: Service & BreadcrumbList -->
@@ -326,7 +327,7 @@
             <span class="section-eyebrow">&mdash; END OF LEASE CLEANING</span>
             <h2>Detailed Vacate Cleaning for Rental Inspections</h2>
             <p>Our Perth end of lease cleaning adheres directly to REIWA and real estate inspection benchmarks. We meticulously address grease, soap scum, limescale, dust in window/sliding door tracks, and touchmarks across walls, skirting boards, and wardrobes to give you total peace of mind for your bond release.</p>
-            <p>Every tenancy checklist is unique. You can customise your service below with tailored add-ons—including deep oven degreasing, rangehood filters, hot water extraction carpet steam cleaning, and exterior window washing—all calculated in real-time in our interactive booking tool.</p>
+            <p>Every tenancy checklist is unique. You can customise your service below with tailored add-ons”including deep oven degreasing, rangehood filters, hot water extraction carpet steam cleaning, and exterior window washing”all calculated in real-time in our interactive booking tool.</p>
             <a href="#end-of-lease-booking" class="eol-btn-jump">
               <span>Request a Free Quote</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
@@ -385,7 +386,7 @@
           </div>
           <div class="eol-dark-col">
             <h3>End of Lease Cleaning Across Perth <span class="std-amp">&amp;</span> Surrounding Areas</h3>
-            <p>We service apartments, townhouses, and family homes across all Greater Perth metropolitan suburbs—from Joondalup and Scarborough through Perth CBD, Subiaco, Claremont, Fremantle, and Canning Vale.</p>
+            <p>We service apartments, townhouses, and family homes across all Greater Perth metropolitan suburbs”from Joondalup and Scarborough through Perth CBD, Subiaco, Claremont, Fremantle, and Canning Vale.</p>
             <a href="/service-areas/" class="dark-banner-link">View all service areas &rarr;</a>
           </div>
         </div>
@@ -617,6 +618,16 @@
           <div class="legal-icon">✓</div>
           <p>By submitting, you are sending a quote request. Golden Grace Cleaning and Gardening Solutions will review your property details and contact you with the next steps.</p>
         </div>
+        <div class="gg-booking-promo-wrap" aria-label="Apply a promotional code">
+          <p class="gg-booking-promo-label">Have a promotional code?</p>
+          <button class="gg-promo-nudge-btn" id="gg-promo-nudge-btn" type="button" hidden></button>
+          <div class="gg-booking-promo-field">
+            <label class="sr-only" for="gg-booking-promo-input">Promotion code</label>
+            <input id="gg-booking-promo-input" type="text" placeholder="Enter promo code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button id="gg-apply-promo-btn" type="button">Apply</button>
+          </div>
+          <div class="gg-promo-applied-status" id="gg-promo-applied-status" role="status" aria-live="polite" hidden></div>
+        </div>
 
         <div class="panel-nav-footer">
           <button type="button" id="btnBackToEolSchedule" class="btn-nav-back">← Back</button>
@@ -775,7 +786,7 @@
           <img class="brand-mark" src="/Photo/Logo.jpeg" alt="Golden Grace Services logo" width="512" height="512">
           <span>Golden Grace<span class="brand-sub">Cleaning and Gardening Solutions</span></span>
         </a>
-        <p>Premium cleaning and gardening care for homes and businesses across Perth, WA — fully insured, eco-conscious,
+        <p>Premium cleaning and gardening care for homes and businesses across Perth, WA ” fully insured, eco-conscious,
           and obsessed with the details.</p>
         <div class="social-row">
           <a href="https://www.facebook.com/profile.php?id=61589424024593"
@@ -854,7 +865,9 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="/js/email-config.js?v=10"></script>
-  <script src="/js/booking-engine.js"></script>
+  <script src="/js/promo-campaign.js?v=1"></script>
+<script src="/js/booking-promo.js?v=1"></script>
+<script src="/js/booking-engine.js"></script>
   <script src="/js/contact-validation.js"></script>
   <script src="/js/end-of-lease-booking.js"></script>
   <script src="/js/main.js?v=10"></script>

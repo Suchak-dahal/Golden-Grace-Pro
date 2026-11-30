@@ -16,6 +16,7 @@
   <link rel="apple-touch-icon" href="/Photo/Logo.jpeg">
   <link rel="stylesheet" href="/css/style.css?v=10">
   <link rel="stylesheet" href="/css/booking.css?v=10">
+  <link rel="stylesheet" href="/css/booking-promo.css">
   <style>
     /* Centered single-column quote flow matching commercial & end-of-lease */
     .selection-panel,
@@ -470,6 +471,16 @@
           <p>By submitting, you are sending a quote request. Golden Grace Cleaning and Gardening Solutions will review your property details and contact you with your free quote. You agree to our <a href="/terms-conditions/">Terms & Conditions</a> and acknowledge our <a href="/privacy-policy/">Privacy Policy</a>.</p>
         </div>
 
+        <div class="gg-booking-promo-wrap" aria-label="Apply a promotional code">
+          <p class="gg-booking-promo-label">Have a promotional code?</p>
+          <button class="gg-promo-nudge-btn" id="gg-promo-nudge-btn" type="button" hidden></button>
+          <div class="gg-booking-promo-field">
+            <label class="sr-only" for="gg-booking-promo-input">Promotion code</label>
+            <input id="gg-booking-promo-input" type="text" placeholder="Enter promo code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button id="gg-apply-promo-btn" type="button">Apply</button>
+          </div>
+          <div class="gg-promo-applied-status" id="gg-promo-applied-status" role="status" aria-live="polite" hidden></div>
+        </div>
         <div class="panel-nav-footer">
           <button type="button" id="btnBackToCcSchedule" class="btn-nav-back">← Back</button>
           <button type="button" id="btnSubmitCc" class="btn-submit-quote">Request a Free Quote <span>✓</span></button>
@@ -490,6 +501,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="/js/email-config.js"></script>
+  <script src="/js/booking-promo.js"></script>
   <script src="/js/booking-engine.js"></script>
   <script src="/js/contact-validation.js"></script>
   <script src="/pricing-booking/carpet-cleaning/carpet-cleaning.js"></script>

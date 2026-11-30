@@ -418,10 +418,8 @@
   (function(){
     var container = document.getElementById('blog-list-container');
     if(!container || !window.GOLDEN_GRACE_BLOG_POSTS) return;
-    var isProd = location.hostname.indexOf('goldengrace.com.au') !== -1;
-
     GOLDEN_GRACE_BLOG_POSTS.forEach(function(post){
-      var link = isProd ? ('/' + post.slug + '/') : ('post.html?slug=' + post.slug);
+      var link = '/' + post.slug + '/';
       var card = document.createElement('div');
       card.className = 'blog-card';
       card.innerHTML =
